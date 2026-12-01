@@ -70,6 +70,8 @@
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script defer src="./set3d.js"></script>
 </head>
 
 <body>
@@ -87,25 +89,7 @@
 <!-- HERO -->
 <section class="hero" aria-labelledby="h-title">
   <div class="hero-art" aria-hidden="true">
-    <div class="sun"></div>
-    <!-- Palms as inline SVG -->
-    <svg class="palm left" viewBox="0 0 180 240" fill="none">
-      <rect x="82" y="110" width="12" height="130" rx="6" fill="#170B26"/>
-      <path d="M90 120 C 20 90 10 60 30 40 C 50 60 80 70 90 110 Z" fill="#00C9A7" stroke="#170B26" stroke-width="3"/>
-      <path d="M90 120 C 160 90 170 60 150 40 C 130 60 100 70 90 110 Z" fill="#00C9A7" stroke="#170B26" stroke-width="3"/>
-      <path d="M90 115 C 30 70 30 40 60 20 C 70 45 85 70 90 110 Z" fill="#00A585" stroke="#170B26" stroke-width="3"/>
-      <path d="M90 115 C 150 70 150 40 120 20 C 110 45 95 70 90 110 Z" fill="#00A585" stroke="#170B26" stroke-width="3"/>
-    </svg>
-    <svg class="palm right" viewBox="0 0 180 240" fill="none">
-      <rect x="82" y="110" width="12" height="130" rx="6" fill="#170B26"/>
-      <path d="M90 120 C 20 90 10 60 30 40 C 50 60 80 70 90 110 Z" fill="#00C9A7" stroke="#170B26" stroke-width="3"/>
-      <path d="M90 120 C 160 90 170 60 150 40 C 130 60 100 70 90 110 Z" fill="#00C9A7" stroke="#170B26" stroke-width="3"/>
-      <path d="M90 115 C 30 70 30 40 60 20 C 70 45 85 70 90 110 Z" fill="#00A585" stroke="#170B26" stroke-width="3"/>
-      <path d="M90 115 C 150 70 150 40 120 20 C 110 45 95 70 90 110 Z" fill="#00A585" stroke="#170B26" stroke-width="3"/>
-    </svg>
-    <div class="cloud c1"></div>
-    <div class="cloud c2"></div>
-    <div class="cloud c3"></div>
+    <svg class="hero-clap" viewBox="0 0 120 100"><g class="arm"><rect x="6" y="18" width="108" height="16" rx="3" fill="#FFF3DC" stroke="#170B26" stroke-width="3"/><path d="M20 18l-10 16M44 18l-10 16M68 18l-10 16M92 18l-10 16M114 20l-8 14" stroke="#170B26" stroke-width="7"/></g><rect x="6" y="36" width="108" height="58" rx="5" fill="#170B26" stroke="#FFF3DC" stroke-width="2"/><path d="M6 56h108M6 74h108M46 56v38M80 56v38" stroke="#FFF3DC" stroke-width="1.5" opacity=".6"/><text x="12" y="51" font-family="Bungee, sans-serif" font-size="9" fill="#FFC93C">SHOT BUILDER</text><text x="12" y="69" font-family="Space Grotesk, sans-serif" font-size="7" fill="#FFF3DC">SCENE 01</text><text x="50" y="69" font-family="Space Grotesk, sans-serif" font-size="7" fill="#FFF3DC">TAKE 1</text><text x="84" y="69" font-family="Space Grotesk, sans-serif" font-size="7" fill="#FFF3DC">ROLL A</text><text x="12" y="87" font-family="Space Grotesk, sans-serif" font-size="7" fill="#FFF3DC">DIGITAL VEDA</text></svg>
   </div>
   <div class="wrap">
     <span class="sticker flamingo" data-testid="hero-badge">FREE · NO SIGN-UP</span>
@@ -134,17 +118,6 @@
       <div class="mode-toggle" role="tablist" aria-label="Mode">
         <button type="button" data-mode="video" class="active" data-testid="mode-video">Video clip</button>
         <button type="button" data-mode="image" data-testid="mode-image">Still image</button>
-      </div>
-    </div>
-
-    <!-- Film strip with slots -->
-    <div class="filmstrip" aria-label="Current shot deck" data-testid="filmstrip">
-      <div class="slots">
-        <div class="slot" id="slot-subject"><div class="slot-label">Subject</div><div class="slot-val">empty</div></div>
-        <div class="slot" id="slot-shot"><div class="slot-label">Shot</div><div class="slot-val">empty</div></div>
-        <div class="slot" id="slot-move"><div class="slot-label">Move</div><div class="slot-val">empty</div></div>
-        <div class="slot" id="slot-look1"><div class="slot-label">Look 1</div><div class="slot-val">empty</div></div>
-        <div class="slot" id="slot-look2"><div class="slot-label">Look 2</div><div class="slot-val">empty</div></div>
       </div>
     </div>
 
@@ -239,9 +212,24 @@
         </div>
       </div>
 
-      <!-- RIGHT: output -->
-      <div>
-        <div class="panel mango" style="position:sticky; top:100px;">
+      <!-- RIGHT: camera monitor + output -->
+      <div class="right-stick">
+        <div class="panel monitor-panel" data-testid="monitor">
+          <div class="monitor-head"><span class="sticker flamingo">Camera monitor</span><span class="rec"><i></i>REC</span></div>
+          <div class="monitor-stage" id="monitor-stage" role="img" aria-label="Live preview of the shot your cards describe">
+            <div class="viewfinder" aria-hidden="true"><span class="vf tl"></span><span class="vf tr"></span><span class="vf bl"></span><span class="vf br"></span><span class="thirds"></span></div>
+            <svg id="monitor-clap" class="clap" viewBox="0 0 120 100" aria-hidden="true"><g class="arm"><rect x="6" y="18" width="108" height="16" rx="3" fill="#FFF3DC" stroke="#170B26" stroke-width="3"/><path d="M20 18l-10 16M44 18l-10 16M68 18l-10 16M92 18l-10 16M114 20l-8 14" stroke="#170B26" stroke-width="7"/></g><rect x="6" y="36" width="108" height="58" rx="5" fill="#170B26" stroke="#FFF3DC" stroke-width="2"/><path d="M6 56h108M6 74h108M46 56v38M80 56v38" stroke="#FFF3DC" stroke-width="1.5" opacity=".6"/><text x="12" y="51" font-family="Bungee, sans-serif" font-size="9" fill="#FFC93C">PROMPT COPIED</text></svg>
+          </div>
+          <p class="monitor-label" id="monitor-label">Pick cards to set up the shot</p>
+          <div class="slots">
+        <div class="slot" id="slot-subject"><div class="slot-label">Subject</div><div class="slot-val">empty</div></div>
+        <div class="slot" id="slot-shot"><div class="slot-label">Shot</div><div class="slot-val">empty</div></div>
+        <div class="slot" id="slot-move"><div class="slot-label">Move</div><div class="slot-val">empty</div></div>
+        <div class="slot" id="slot-look1"><div class="slot-label">Look 1</div><div class="slot-val">empty</div></div>
+        <div class="slot" id="slot-look2"><div class="slot-label">Look 2</div><div class="slot-val">empty</div></div>
+          </div>
+        </div>
+        <div class="panel mango" style="margin-top:22px;">
           <span class="sticker flamingo">Your prompt</span>
           <div class="output">
             <pre id="prompt-text" data-testid="prompt-text">Pick cards and fill in your scene above to see your prompt build itself here.</pre>

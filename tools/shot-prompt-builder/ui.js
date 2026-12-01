@@ -22,6 +22,7 @@
     sound: "street ambience, kettle hiss, no music",
     duration: 8
   };
+  window.ShotState = state;
 
   function save() { try { localStorage.setItem("shot-builder:state", JSON.stringify(state)); } catch (e) {} }
   function restore() {
@@ -200,6 +201,7 @@
       li.innerHTML = '<strong>RISKY word "' + r.word + '":</strong> AI video often gets this wrong. Try: <em>' + r.alt + '</em>';
       warnEl.appendChild(li);
     });
+    if (window.ShotSet) window.ShotSet.update(state);
   }
 
   /* ---------- Micro-anim: button squash ---------- */
