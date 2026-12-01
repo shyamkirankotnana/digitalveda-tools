@@ -1,0 +1,73 @@
+# Publishes digitalveda.in on GitHub Pages:
+#   home page  <- built from github.com/shyamkirankotnana/digitalveda-site
+#   /tools/    <- the tools/ folder of this repo
+#   old URLs   <- redirect pages from deploy/redirects.json, plus deploy/pages/ and deploy/404.html
+# Runs on every push here, after every "Build tool" or "Render share image" run, once a day
+# (to pick up site changes) and by hand from the Actions tab.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Build tool", "Render share image"]
+    types: [completed]
+  schedule:
+    - cron: "41 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/checkout@v4
+        with:
+          repository: shyamkirankotnana/digitalveda-site
+          path: _home
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build site
+        working-directory: _home
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
+      - name: Assemble site
+        run: |
+          rm -rf _site && mkdir _site
+          cp -r _home/dist/. _site/
+          mkdir -p _site/tools
+          cp -r tools/. _site/tools/
+          rm -rf _site/tools/_og
+          find _site/tools -name README.md -delete
+          node deploy/assemble.mjs _site https://digitalveda.in
+          echo "digitalveda.in" > _site/CNAME
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
