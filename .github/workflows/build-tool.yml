@@ -1,0 +1,84 @@
+# Builds a tool from its own public repo (Vite) and publishes dist/ into tools/<slug>/.
+# Run it from the Actions tab or the API: inputs slug (folder name) and repo (owner/name).
+name: Build tool
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: Folder under tools/ (e.g. google-review-qr)
+        required: true
+      repo:
+        description: Source repo (e.g. shyamkirankotnana/dv-google-review-qr)
+        required: true
+      ref:
+        description: Branch, tag or commit of the source repo
+        required: false
+        default: main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-tools
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      SLUG: ${{ inputs.slug }}
+      SRC_REPO: ${{ inputs.repo }}
+    steps:
+      - name: Check inputs
+        run: |
+          [[ "$SLUG" =~ ^[a-z0-9-]+$ ]] || { echo "bad slug"; exit 1; }
+          [[ "$SRC_REPO" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || { echo "bad repo"; exit 1; }
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.repo }}
+          ref: ${{ inputs.ref }}
+          path: _src
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build
+        working-directory: _src
+        run: |
+          if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+          npm run build
+
+      - name: Copy dist into tools/<slug>
+        run: |
+          rm -rf "tools/$SLUG"
+          mkdir -p "tools/$SLUG"
+          cp -r _src/dist/. "tools/$SLUG/"
+          # Bolt sometimes injects its own default share image; point it at ours.
+          sed -i "s#https://bolt.new/static/og_default.png#https://digitalveda.in/tools/$SLUG/og.png#g" "tools/$SLUG/index.html"
+          SHA=$(git -C _src rev-parse --short HEAD)
+          printf '# %s\n\nBuilt files. Source code: https://github.com/%s (commit %s).\nTo update, change the source repo and run the "Build tool" workflow again.\n' "$SLUG" "$SRC_REPO" "$SHA" > "tools/$SLUG/README.md"
+
+      - name: Share image (og.png)
+        if: ${{ hashFiles(format('tools/_og/{0}.js', inputs.slug)) != '' }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq pngquant
+          npm install --no-save --no-audit --no-fund playwright@1.49.1
+          npx playwright install --with-deps chromium
+          node tools/_og/render.mjs "$SLUG"
+          pngquant --force --quality 65-90 --output "tools/$SLUG/og.png" "tools/$SLUG/og.png" || true
+          rm -rf node_modules package.json package-lock.json
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add "tools/$SLUG"
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Build tools/$SLUG from $SRC_REPO@$(git -C _src rev-parse --short HEAD)"
+          git pull --rebase
+          git push
