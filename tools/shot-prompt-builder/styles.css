@@ -572,3 +572,4 @@ a:hover { color: var(--flamingo); }
 .monitor-panel .slot .slot-val { font-size: 11px; min-height: 0; overflow-wrap: anywhere; }
 @media (max-width: 560px) { .monitor-panel .slots { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .rec i { animation: none; } }
+.hero-cta .tiny-hint { flex-basis: 100%; }
