@@ -654,3 +654,10 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- Balanced mode: night sky without scenery, phone in 3D ---------- */
+.night-dots { position: absolute; inset: 0; pointer-events: none; opacity: 0.5;
+  background-image: radial-gradient(1.5px 1.5px at 12% 18%, #FFF3DC 50%, transparent 51%), radial-gradient(1.5px 1.5px at 78% 12%, #FFF3DC 50%, transparent 51%),
+    radial-gradient(1px 1px at 40% 8%, #FFF3DC 50%, transparent 51%), radial-gradient(1.5px 1.5px at 88% 34%, #FFF3DC 50%, transparent 51%),
+    radial-gradient(1px 1px at 22% 40%, #FFF3DC 50%, transparent 51%), radial-gradient(1.5px 1.5px at 62% 26%, #FFF3DC 50%, transparent 51%); }
+.phone-tilt { will-change: transform; }

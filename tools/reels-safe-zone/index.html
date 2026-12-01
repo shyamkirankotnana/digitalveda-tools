@@ -76,60 +76,7 @@
 <main>
 <!-- ===================== TOOL (HERO) ===================== -->
 <section id="tool" class="sky" aria-labelledby="tool-title">
-  <div class="sky-decor" aria-hidden="true">
-    <svg class="stars" data-parallax="0.15" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMin slice">
-      <g fill="#FFF3DC">
-        <path d="M80 60l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/>
-        <path d="M340 30l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/>
-        <path d="M620 90l5 11 11 5-11 5-5 11-5-11-11-5 11-5z"/>
-        <path d="M900 40l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/>
-        <path d="M1120 110l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/>
-        <circle cx="200" cy="140" r="3"/><circle cx="470" cy="170" r="2.5"/><circle cx="760" cy="30" r="3"/>
-        <circle cx="1010" cy="190" r="2.5"/><circle cx="560" cy="250" r="2"/><circle cx="40" cy="220" r="2.5"/>
-      </g>
-    </svg>
-    <svg class="sun" data-parallax="0.35" viewBox="0 0 400 400">
-      <defs>
-        <linearGradient id="sunGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#FFC93C"/><stop offset="0.55" stop-color="#FF7A1A"/><stop offset="1" stop-color="#FF3D81"/>
-        </linearGradient>
-        <mask id="sunMask">
-          <rect width="400" height="400" fill="#fff"/>
-          <rect y="222" width="400" height="8" fill="#000"/><rect y="252" width="400" height="11" fill="#000"/>
-          <rect y="284" width="400" height="14" fill="#000"/><rect y="318" width="400" height="17" fill="#000"/>
-          <rect y="354" width="400" height="20" fill="#000"/>
-        </mask>
-      </defs>
-      <circle cx="200" cy="200" r="190" fill="url(#sunGrad)" mask="url(#sunMask)"/>
-    </svg>
-    <svg class="cloud cloud-a" data-parallax="0.55" viewBox="0 0 260 110">
-      <path d="M40 92c-22 0-32-26-14-38 0-24 30-34 46-18 10-26 54-30 66 0 20-12 50 0 46 26 26 2 30 30 6 30z" fill="#FFF3DC" stroke="#170B26" stroke-width="5" stroke-linejoin="round"/>
-      <path d="M58 76c20 4 120 4 150 0" stroke="#FFC93C" stroke-width="6" fill="none" stroke-linecap="round"/>
-    </svg>
-    <svg class="cloud cloud-b" data-parallax="0.7" viewBox="0 0 260 110">
-      <path d="M40 92c-22 0-32-26-14-38 0-24 30-34 46-18 10-26 54-30 66 0 20-12 50 0 46 26 26 2 30 30 6 30z" fill="#FFF3DC" stroke="#170B26" stroke-width="5" stroke-linejoin="round"/>
-    </svg>
-    <svg class="palm palm-left" data-parallax="0.9" viewBox="0 0 300 520">
-      <path d="M150 520c-6-120 4-230 34-330" stroke="#170B26" stroke-width="22" fill="none" stroke-linecap="round"/>
-      <g fill="#170B26">
-        <path d="M186 186c-40-40-110-50-170-20 60-6 110 6 160 34z"/>
-        <path d="M186 186c-20-60-70-100-130-110 50 26 90 64 116 116z"/>
-        <path d="M186 186c24-60 80-90 140-84-54 14-96 46-128 94z"/>
-        <path d="M186 186c50-26 104-20 140 20-46-14-92-10-136 0z"/>
-        <path d="M186 186c-6-50 10-100 50-130-22 40-32 84-34 132z"/>
-      </g>
-    </svg>
-    <svg class="palm palm-right" data-parallax="0.8" viewBox="0 0 300 520">
-      <path d="M150 520c-6-120 4-230 34-330" stroke="#170B26" stroke-width="22" fill="none" stroke-linecap="round"/>
-      <g fill="#170B26">
-        <path d="M186 186c-40-40-110-50-170-20 60-6 110 6 160 34z"/>
-        <path d="M186 186c-20-60-70-100-130-110 50 26 90 64 116 116z"/>
-        <path d="M186 186c24-60 80-90 140-84-54 14-96 46-128 94z"/>
-        <path d="M186 186c50-26 104-20 140 20-46-14-92-10-136 0z"/>
-      </g>
-    </svg>
-    <div class="horizon"></div>
-  </div>
+  <div class="night-dots" aria-hidden="true"></div>
 
   <div class="tool-head">
     <div class="head-title">
@@ -180,6 +127,7 @@
 
     <!-- CENTRE: phone -->
     <div class="col col-phone">
+      <div class="phone-tilt" id="phone-tilt">
       <div class="phone" id="phone" data-testid="phone-preview">
         <span class="phone-btn phone-btn-a" aria-hidden="true"></span>
         <span class="phone-btn phone-btn-b" aria-hidden="true"></span>
@@ -193,6 +141,7 @@
           <div class="drop-hint" id="drop-hint">Drop it here</div>
         </div>
         <span class="badge badge-flamingo demo-badge tilt-r" id="demo-badge" data-testid="demo-badge">DEMO · drop yours</span>
+      </div>
       </div>
 
       <div class="video-controls card card-cream" id="video-controls" hidden data-testid="video-controls">
@@ -423,6 +372,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="./phone3d.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
 <script src="./logic.js"></script>
 <script src="./fx.js"></script>
