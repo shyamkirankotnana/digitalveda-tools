@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reels &amp; Shorts Safe Zone Checker: Instagram, Facebook, YouTube (Free Overlay) | Digital Veda</title>
+<meta name="description" content="Free safe zone checker for Instagram Reels, Facebook Reels, Stories and YouTube Shorts. Drop a 9:16 video or image and see what the app buttons and captions will cover. Download a 1080 x 1920 overlay PNG. Nothing uploads.">
+<link rel="canonical" href="https://digitalveda.in/tools/reels-safe-zone/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2B0F4C">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Digital Veda">
+<meta property="og:title" content="Reels & Shorts Safe Zone Checker: Instagram, Facebook, YouTube (Free Overlay)">
+<meta property="og:description" content="Drop your 9:16 Reel or Short and instantly see what the app buttons and captions will cover. Free, on-device, with a downloadable overlay PNG.">
+<meta property="og:url" content="https://digitalveda.in/tools/reels-safe-zone/">
+<meta property="og:image" content="https://digitalveda.in/tools/reels-safe-zone/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reels & Shorts Safe Zone Checker (Free Overlay)">
+<meta name="twitter:description" content="See what Instagram, Facebook and YouTube will cover on your 9:16 video. Free and on-device.">
+<meta name="twitter:image" content="https://digitalveda.in/tools/reels-safe-zone/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SAFE ZONE CHECK: Reels and Shorts",
+  "url": "https://digitalveda.in/tools/reels-safe-zone/",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (runs in the browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+  "description": "Check which parts of a 9:16 image or video will be covered by Instagram Reels, Facebook Reels, Stories and YouTube Shorts buttons and captions. Download a 1080 x 1920 safe zone overlay PNG.",
+  "featureList": ["Instagram and Facebook Reels ads safe zone", "Stories video safe zone", "YouTube Shorts safe zone", "All platforms combined", "Custom margins", "Text and logo check", "Transparent overlay PNG export"],
+  "publisher": { "@type": "Organization", "name": "Digital Veda", "url": "https://digitalveda.in/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What is the Instagram Reels safe zone?", "acceptedAnswer": { "@type": "Answer", "text": "It is the part of a 1080 x 1920 Reel that the app does not cover. Meta's Reels ad specs ask you to keep the top 14%, the bottom 35% and 6% on each side free of text and logos, which leaves a safe box of about 950 x 979 pixels in the middle-upper part of the frame." } },
+    { "@type": "Question", "name": "What size is a Reel?", "acceptedAnswer": { "@type": "Answer", "text": "A Reel is 9:16 vertical. The standard size is 1080 x 1920 pixels. Smaller files work but can look soft, and other shapes such as 4:5 get cropped or letterboxed." } },
+    { "@type": "Question", "name": "Where should I put text on YouTube Shorts?", "acceptedAnswer": { "@type": "Answer", "text": "Keep text at least 288 px from the top, 672 px from the bottom, 48 px from the left and 192 px from the right on a 1080 x 1920 Short. That leaves an 840 x 960 px safe box, shifted slightly to the left because the like, comment and share buttons sit on the right." } },
+    { "@type": "Question", "name": "Are organic Reels and Reels ads the same?", "acceptedAnswer": { "@type": "Answer", "text": "Not exactly. Meta publishes safe zones for Reels ads, where a call-to-action button adds to the bottom. Organic Reels have no official spec, but the interface is very similar, so the ad safe zone is the safest working guide for both." } },
+    { "@type": "Question", "name": "Why is my caption hidden?", "acceptedAnswer": { "@type": "Answer", "text": "Because the app draws your username, caption, music line and buttons over the bottom third and the right edge of the video. Text placed there gets covered. Move it up into the safe box." } },
+    { "@type": "Question", "name": "Does my video upload anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "No. The file is opened with a local object URL in your browser. Nothing is uploaded, stored or tracked, and the tool even works offline once the page has loaded." } },
+    { "@type": "Question", "name": "Is it free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is free with no sign-up and no watermark, and it is open source under the MIT licence." } }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<a class="skip-link" href="#tool">Skip to the tool</a>
+
+<header class="site-header">
+  <a class="logo-sticker" href="https://digitalveda.in/tools/" data-testid="header-logo-link">
+    <span class="logo-dot" aria-hidden="true"></span>DIGITAL VEDA <span class="logo-sep">·</span> FREE TOOLS
+  </a>
+  <nav class="header-nav" aria-label="Page sections">
+    <a href="#guide" data-testid="nav-guide-link">Guide</a>
+    <a href="#faq" data-testid="nav-faq-link">FAQ</a>
+  </nav>
+  <span class="badge badge-lagoon header-badge" data-testid="header-ondevice-badge">100% on-device</span>
+</header>
+
+<main>
+<!-- ===================== TOOL (HERO) ===================== -->
+<section id="tool" class="sky" aria-labelledby="tool-title">
+  <div class="sky-decor" aria-hidden="true">
+    <svg class="stars" data-parallax="0.15" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMin slice">
+      <g fill="#FFF3DC">
+        <path d="M80 60l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/>
+        <path d="M340 30l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/>
+        <path d="M620 90l5 11 11 5-11 5-5 11-5-11-11-5 11-5z"/>
+        <path d="M900 40l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/>
+        <path d="M1120 110l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/>
+        <circle cx="200" cy="140" r="3"/><circle cx="470" cy="170" r="2.5"/><circle cx="760" cy="30" r="3"/>
+        <circle cx="1010" cy="190" r="2.5"/><circle cx="560" cy="250" r="2"/><circle cx="40" cy="220" r="2.5"/>
+      </g>
+    </svg>
+    <svg class="sun" data-parallax="0.35" viewBox="0 0 400 400">
+      <defs>
+        <linearGradient id="sunGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFC93C"/><stop offset="0.55" stop-color="#FF7A1A"/><stop offset="1" stop-color="#FF3D81"/>
+        </linearGradient>
+        <mask id="sunMask">
+          <rect width="400" height="400" fill="#fff"/>
+          <rect y="222" width="400" height="8" fill="#000"/><rect y="252" width="400" height="11" fill="#000"/>
+          <rect y="284" width="400" height="14" fill="#000"/><rect y="318" width="400" height="17" fill="#000"/>
+          <rect y="354" width="400" height="20" fill="#000"/>
+        </mask>
+      </defs>
+      <circle cx="200" cy="200" r="190" fill="url(#sunGrad)" mask="url(#sunMask)"/>
+    </svg>
+    <svg class="cloud cloud-a" data-parallax="0.55" viewBox="0 0 260 110">
+      <path d="M40 92c-22 0-32-26-14-38 0-24 30-34 46-18 10-26 54-30 66 0 20-12 50 0 46 26 26 2 30 30 6 30z" fill="#FFF3DC" stroke="#170B26" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M58 76c20 4 120 4 150 0" stroke="#FFC93C" stroke-width="6" fill="none" stroke-linecap="round"/>
+    </svg>
+    <svg class="cloud cloud-b" data-parallax="0.7" viewBox="0 0 260 110">
+      <path d="M40 92c-22 0-32-26-14-38 0-24 30-34 46-18 10-26 54-30 66 0 20-12 50 0 46 26 26 2 30 30 6 30z" fill="#FFF3DC" stroke="#170B26" stroke-width="5" stroke-linejoin="round"/>
+    </svg>
+    <svg class="palm palm-left" data-parallax="0.9" viewBox="0 0 300 520">
+      <path d="M150 520c-6-120 4-230 34-330" stroke="#170B26" stroke-width="22" fill="none" stroke-linecap="round"/>
+      <g fill="#170B26">
+        <path d="M186 186c-40-40-110-50-170-20 60-6 110 6 160 34z"/>
+        <path d="M186 186c-20-60-70-100-130-110 50 26 90 64 116 116z"/>
+        <path d="M186 186c24-60 80-90 140-84-54 14-96 46-128 94z"/>
+        <path d="M186 186c50-26 104-20 140 20-46-14-92-10-136 0z"/>
+        <path d="M186 186c-6-50 10-100 50-130-22 40-32 84-34 132z"/>
+      </g>
+    </svg>
+    <svg class="palm palm-right" data-parallax="0.8" viewBox="0 0 300 520">
+      <path d="M150 520c-6-120 4-230 34-330" stroke="#170B26" stroke-width="22" fill="none" stroke-linecap="round"/>
+      <g fill="#170B26">
+        <path d="M186 186c-40-40-110-50-170-20 60-6 110 6 160 34z"/>
+        <path d="M186 186c-20-60-70-100-130-110 50 26 90 64 116 116z"/>
+        <path d="M186 186c24-60 80-90 140-84-54 14-96 46-128 94z"/>
+        <path d="M186 186c50-26 104-20 140 20-46-14-92-10-136 0z"/>
+      </g>
+    </svg>
+    <div class="horizon"></div>
+  </div>
+
+  <div class="tool-head">
+    <div class="head-title">
+      <span class="badge badge-mango tilt-l" data-pop>FREE · NO UPLOAD · NO SIGN-UP</span>
+      <h1 id="tool-title" class="display">Safe Zone Check<span class="h1-sub">Reels and Shorts</span></h1>
+    </div>
+    <div class="head-action">
+      <p class="lede" data-testid="tool-instruction">Drop your 9:16 Reel or Short. See what the app buttons and captions will cover.</p>
+      <label class="dropzone key key-primary" id="dropzone" for="file-input" data-testid="upload-dropzone">
+        <svg class="dz-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="4" width="28" height="40" rx="6" fill="#FFF3DC" stroke="#170B26" stroke-width="3"/><path d="M24 30V14m-7 7l7-7 7 7" stroke="#170B26" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="dz-text"><strong>Drop a video or image</strong><small>or tap to pick · JPG, PNG, WebP, MP4, MOV, WebM</small></span>
+      </label>
+      <input id="file-input" class="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm,.mov" data-testid="upload-file-input">
+      <p class="tiny-note">Your file never leaves your phone. We open it right here in the browser.</p>
+    </div>
+  </div>
+
+  <div class="tool-grid">
+    <!-- LEFT: placement + overlay -->
+    <div class="col col-left">
+      <div class="card card-cream">
+        <h2 class="card-title"><span class="step-num">1</span>Pick the placement</h2>
+        <div class="tabs" role="tablist" aria-label="Placement" id="placement-tabs">
+          <button class="tab key" role="tab" aria-selected="true" data-placement="meta-reels" data-testid="placement-tab-meta-reels"><small>IG &amp; FB</small>Reels ads</button>
+          <button class="tab key" role="tab" aria-selected="false" data-placement="meta-stories" data-testid="placement-tab-meta-stories"><small>IG &amp; FB</small>Stories video</button>
+          <button class="tab key" role="tab" aria-selected="false" data-placement="youtube-shorts" data-testid="placement-tab-youtube-shorts"><small>YouTube</small>Shorts</button>
+          <button class="tab key" role="tab" aria-selected="false" data-placement="all" data-testid="placement-tab-all"><small>Safe</small>Everywhere</button>
+          <button class="tab key" role="tab" aria-selected="false" data-placement="custom" data-testid="placement-tab-custom"><small>Your</small>Custom</button>
+        </div>
+        <p class="placement-note" id="placement-note" data-testid="placement-note"></p>
+        <div class="custom-panel" id="custom-panel" hidden data-testid="custom-sliders-panel">
+          <label class="slider-row">Top <input type="range" min="0" max="50" step="1" value="14" data-side="top" data-testid="custom-slider-top"><output>14%</output></label>
+          <label class="slider-row">Bottom <input type="range" min="0" max="50" step="1" value="35" data-side="bottom" data-testid="custom-slider-bottom"><output>35%</output></label>
+          <label class="slider-row">Left <input type="range" min="0" max="40" step="1" value="6" data-side="left" data-testid="custom-slider-left"><output>6%</output></label>
+          <label class="slider-row">Right <input type="range" min="0" max="40" step="1" value="6" data-side="right" data-testid="custom-slider-right"><output>6%</output></label>
+        </div>
+      </div>
+
+      <div class="card card-cream">
+        <h2 class="card-title"><span class="step-num">2</span>Choose the overlay</h2>
+        <div class="segmented" role="radiogroup" aria-label="Overlay mode" id="mode-switch">
+          <button class="seg key" role="radio" aria-checked="true" data-mode="danger" data-testid="overlay-mode-danger">Danger zones</button>
+          <button class="seg key" role="radio" aria-checked="false" data-mode="mock" data-testid="overlay-mode-mock">App mock</button>
+          <button class="seg key" role="radio" aria-checked="false" data-mode="clean" data-testid="overlay-mode-clean">Clean</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CENTRE: phone -->
+    <div class="col col-phone">
+      <div class="phone" id="phone" data-testid="phone-preview">
+        <span class="phone-btn phone-btn-a" aria-hidden="true"></span>
+        <span class="phone-btn phone-btn-b" aria-hidden="true"></span>
+        <div class="phone-notch" aria-hidden="true"></div>
+        <div class="screen" id="screen" data-mode="danger" data-testid="phone-screen">
+          <div class="media-wrap" id="media-wrap"></div>
+          <div class="danger-layer" id="danger-layer" aria-hidden="true"></div>
+          <svg class="mock-layer" id="mock-layer" viewBox="0 0 1080 1920" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="box-layer" id="box-layer" data-testid="box-layer"></div>
+          <div class="stamp" id="stamp" aria-hidden="true" data-testid="all-clear-stamp">ALL CLEAR!</div>
+          <div class="drop-hint" id="drop-hint">Drop it here</div>
+        </div>
+        <span class="badge badge-flamingo demo-badge tilt-r" id="demo-badge" data-testid="demo-badge">DEMO · drop yours</span>
+      </div>
+
+      <div class="video-controls card card-cream" id="video-controls" hidden data-testid="video-controls">
+        <button class="key key-icon" id="play-btn" aria-label="Play" data-testid="video-play-pause-button">
+          <svg viewBox="0 0 24 24" class="ico-play"><path d="M7 4l13 8-13 8z"/></svg>
+          <svg viewBox="0 0 24 24" class="ico-pause"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>
+        </button>
+        <input type="range" id="scrubber" min="0" max="100" step="0.01" value="0" aria-label="Scrub to any frame" data-testid="video-scrubber">
+        <output id="time-label" data-testid="video-time-label">0:00</output>
+      </div>
+
+      <div class="fit-toggle card card-cream" id="fit-toggle" hidden data-testid="fit-toggle">
+        <span>Not 9:16. Preview as:</span>
+        <div class="segmented segmented-sm">
+          <button class="seg key" aria-pressed="true" data-fit="cover" data-testid="fit-cover-button">Crop to fill</button>
+          <button class="seg key" aria-pressed="false" data-fit="contain" data-testid="fit-contain-button">Letterbox</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: score, text check, stats, export -->
+    <div class="col col-right">
+      <div class="card card-night score-card" data-testid="score-card">
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="50" class="ring-track"/>
+            <circle cx="60" cy="60" r="50" class="ring-fill" id="ring-fill"/>
+          </svg>
+          <div class="ring-text">
+            <span class="ring-label">VISIBLE</span>
+            <span class="ring-num" id="score-num" data-testid="visible-score">--</span>
+          </div>
+        </div>
+        <div class="score-side">
+          <p class="score-msg" id="score-msg" data-testid="score-message">Mark your text and logos to get a score.</p>
+          <div class="stamp-row" aria-label="Placements cleared" data-testid="stamp-collection">
+            <span class="mini-stamp" data-stamp="meta-reels" title="Reels ads">RLS</span>
+            <span class="mini-stamp" data-stamp="meta-stories" title="Stories video">STR</span>
+            <span class="mini-stamp" data-stamp="youtube-shorts" title="YouTube Shorts">SHT</span>
+            <span class="mini-stamp" data-stamp="all" title="Everywhere">ALL</span>
+          </div>
+          <p class="counter-line"><span id="checks-count" data-testid="checks-counter">0</span> checks run · <span id="cleared-count" data-testid="cleared-counter">0</span>/4 cleared</p>
+        </div>
+      </div>
+
+      <div class="card card-cream">
+        <h2 class="card-title"><span class="step-num">3</span>Check your text &amp; logos</h2>
+        <p class="card-help">Turn on marking, then drag a box over each caption, face or logo on the phone.</p>
+        <div class="btn-row">
+          <button class="key key-mango" id="mark-btn" aria-pressed="false" data-testid="mark-text-toggle">Mark text / logo</button>
+          <button class="key key-sky" id="auto-btn" data-testid="auto-detect-button">Auto-detect bright text</button>
+          <button class="key key-ghost" id="clear-btn" data-testid="clear-boxes-button">Clear boxes</button>
+        </div>
+        <ul class="box-list" id="box-list" data-testid="box-results-list"></ul>
+      </div>
+
+      <div class="card card-cream stats-card" data-testid="stats-card">
+        <h2 class="card-title">Safe box size</h2>
+        <dl class="stats" id="stats"></dl>
+        <div class="warnings" id="warnings" data-testid="file-warnings"></div>
+      </div>
+
+      <div class="card card-cream">
+        <h2 class="card-title"><span class="step-num">4</span>Take it to your editor</h2>
+        <div class="btn-row">
+          <button class="key key-primary-sm" id="export-overlay-btn" data-testid="export-overlay-button">Download overlay PNG</button>
+          <button class="key key-lagoon" id="export-shot-btn" data-testid="export-screenshot-button">Download preview PNG</button>
+        </div>
+        <p class="card-help">1080 x 1920, transparent. Drop it on top of your timeline in CapCut, Canva or Premiere.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PINNED STORY ===================== -->
+<section id="story" class="story" aria-labelledby="story-title">
+  <div class="story-pin">
+    <div class="story-text">
+      <span class="badge badge-flamingo tilt-l">Plot twist</span>
+      <h2 id="story-title" class="display display-md">Your Reel is not 100% yours</h2>
+      <ol class="story-steps">
+        <li class="story-step" data-step="1"><strong>The top bar moves in.</strong> Tabs, the camera icon and the Sponsored label take the top 14 to 15%.</li>
+        <li class="story-step" data-step="2"><strong>Buttons stack on the right.</strong> Like, comment, share and the audio disc eat a strip down the side. On Shorts it is 192 px wide.</li>
+        <li class="story-step" data-step="3"><strong>The caption takes the bottom third.</strong> Your name, the caption, the music line and the ad button cover 35% of the frame.</li>
+        <li class="story-step" data-step="4"><strong>What is left is the safe zone.</strong> Put your hook, face, price and logo here and everyone sees them.</li>
+      </ol>
+    </div>
+    <div class="story-phone" aria-hidden="true">
+      <svg viewBox="0 0 1080 1920" class="story-svg">
+        <defs>
+          <linearGradient id="storyBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FA9F5"/><stop offset="0.6" stop-color="#FFC93C"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient>
+          <pattern id="storyStripe" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="30" height="60" fill="#FF3D81" fill-opacity="0.85"/><rect x="30" width="30" height="60" fill="#FF3D81" fill-opacity="0.55"/></pattern>
+        </defs>
+        <rect width="1080" height="1920" fill="url(#storyBg)"/>
+        <circle cx="540" cy="900" r="260" fill="#FF3D81" stroke="#170B26" stroke-width="10"/>
+        <rect x="300" y="1150" width="480" height="80" rx="40" fill="#FFF3DC" stroke="#170B26" stroke-width="10"/>
+        <g class="story-layer" data-layer="1"><rect width="1080" height="269" fill="url(#storyStripe)"/><rect x="60" y="90" width="300" height="70" rx="35" fill="#FFF3DC" stroke="#170B26" stroke-width="8"/><circle cx="980" cy="125" r="45" fill="#FFF3DC" stroke="#170B26" stroke-width="8"/></g>
+        <g class="story-layer" data-layer="2"><rect x="888" y="269" width="192" height="979" fill="url(#storyStripe)"/><circle cx="984" cy="640" r="50" fill="#FFF3DC" stroke="#170B26" stroke-width="8"/><circle cx="984" cy="800" r="50" fill="#FFF3DC" stroke="#170B26" stroke-width="8"/><circle cx="984" cy="960" r="50" fill="#FFF3DC" stroke="#170B26" stroke-width="8"/><circle cx="984" cy="1120" r="50" fill="#FFF3DC" stroke="#170B26" stroke-width="8"/></g>
+        <g class="story-layer" data-layer="3"><rect y="1248" width="1080" height="672" fill="url(#storyStripe)"/><circle cx="110" cy="1420" r="50" fill="#FFF3DC" stroke="#170B26" stroke-width="8"/><rect x="180" y="1395" width="320" height="50" rx="25" fill="#FFF3DC" stroke="#170B26" stroke-width="8"/><rect x="60" y="1500" width="780" height="40" rx="20" fill="#FFF3DC" stroke="#170B26" stroke-width="8"/><rect x="60" y="1570" width="560" height="40" rx="20" fill="#FFF3DC" stroke="#170B26" stroke-width="8"/><rect x="60" y="1690" width="960" height="110" rx="30" fill="#FFC93C" stroke="#170B26" stroke-width="8"/></g>
+        <g class="story-layer" data-layer="4"><rect x="65" y="269" width="823" height="979" fill="none" stroke="#00C9A7" stroke-width="16" stroke-dasharray="48 24"/><rect x="250" y="320" width="420" height="96" rx="20" fill="#00C9A7" stroke="#170B26" stroke-width="8"/><text x="460" y="388" text-anchor="middle" font-family="Bungee, sans-serif" font-size="56" fill="#170B26">SAFE</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GUIDE (SEO CONTENT) ===================== -->
+<section id="guide" class="paper" aria-labelledby="guide-title">
+  <div class="wrap">
+    <span class="badge badge-sky tilt-r" data-pop>The creator's cheat sheet</span>
+    <h2 id="guide-title" class="display display-md ink-shadow">Safe zones, explained like a comic</h2>
+
+    <div class="comic-grid">
+      <article class="panel panel-wide" data-pop>
+        <span class="panel-tag">Panel 1</span>
+        <h3>What is a safe zone?</h3>
+        <p>A safe zone is the part of a vertical video that the app never covers. Instagram, Facebook and YouTube all play Reels, Stories and Shorts full screen at 9:16, which is 1080 x 1920 pixels. Then they paint their own buttons, names, captions and progress bars on top of your video. Anything you put under those layers is still in your file, but your viewer cannot read it.</p>
+        <p>So the safe zone is simply the box in the middle where your hook, your face, your product, the price and your logo will always be seen. Designers in TV have used the same idea for decades with "title safe" margins. Short video just moved the danger to the bottom and the right.</p>
+        <svg class="panel-art" viewBox="0 0 270 480" aria-hidden="true">
+          <defs><pattern id="pStripe" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="24" fill="#FF3D81"/><rect x="12" width="12" height="24" fill="#FF3D81" fill-opacity="0.5"/></pattern></defs>
+          <rect x="4" y="4" width="262" height="472" rx="22" fill="#FFC93C" stroke="#170B26" stroke-width="6"/>
+          <rect x="7" y="7" width="256" height="64" fill="url(#pStripe)"/>
+          <rect x="7" y="312" width="256" height="161" fill="url(#pStripe)"/>
+          <rect x="26" y="80" width="200" height="222" rx="8" fill="#00C9A7" fill-opacity="0.35" stroke="#170B26" stroke-width="5" stroke-dasharray="14 8"/>
+          <rect x="50" y="110" width="150" height="34" rx="10" fill="#FFF3DC" stroke="#170B26" stroke-width="4"/>
+          <circle cx="125" cy="220" r="44" fill="#FF7A1A" stroke="#170B26" stroke-width="5"/>
+          <rect x="40" y="350" width="160" height="16" rx="8" fill="#FFF3DC" stroke="#170B26" stroke-width="3"/>
+          <rect x="40" y="378" width="110" height="16" rx="8" fill="#FFF3DC" stroke="#170B26" stroke-width="3"/>
+          <rect x="24" y="420" width="222" height="36" rx="12" fill="#FFF3DC" stroke="#170B26" stroke-width="4"/>
+        </svg>
+      </article>
+
+      <article class="panel" data-pop>
+        <span class="panel-tag">Panel 2</span>
+        <h3>Why the bottom disappears</h3>
+        <p>On Reels and Shorts, the bottom of the screen is busy. Your username and follow button sit there, then two lines of caption, then the music or sound line. On ads, a call-to-action button such as "Shop now" or "Learn more" slides in too. Meta's Reels ad specs ask you to keep the bottom 35% clear. That is 672 pixels on a 1080 x 1920 video, more than a third of your frame.</p>
+        <p>The right edge is the second trap. Like, comment, share, save and the audio disc stack up there. YouTube Shorts needs 192 px free on the right, which is why its safe box sits a little to the left.</p>
+      </article>
+
+      <article class="panel" data-pop>
+        <span class="panel-tag">Panel 3</span>
+        <h3>Where to put captions, hooks and logos</h3>
+        <ul class="tick-list">
+          <li><strong>Hook text:</strong> just below the top margin, in the upper half of the safe box. The first second decides the scroll, so make it big and readable.</li>
+          <li><strong>Burned-in captions:</strong> around the middle of the frame, not at the very bottom like on YouTube long videos. Two short lines beat four small ones.</li>
+          <li><strong>Faces:</strong> keep eyes in the upper third of the safe box and a little left of centre, away from the buttons.</li>
+          <li><strong>Logo:</strong> top left inside the safe area, or a small end card. Not in the bottom corner, the caption will sit on it.</li>
+          <li><strong>Price and offer:</strong> for a Diwali sale or a weekend offer, put the number in the safe box and repeat it in your caption text.</li>
+        </ul>
+      </article>
+
+      <article class="panel panel-wide" data-pop>
+        <span class="panel-tag">Panel 4</span>
+        <h3>How to use the overlay PNG in CapCut and Canva</h3>
+        <p>Pick a placement above and tap <strong>Download overlay PNG</strong>. You get a transparent 1080 x 1920 image with the danger bands in pink and the safe box outlined in green.</p>
+        <ol class="num-list">
+          <li><strong>CapCut:</strong> open your project, tap Overlay, then Add overlay and choose the PNG. Stretch it to fill the canvas, keep it on the top track while you place text, then delete or hide it before you export.</li>
+          <li><strong>Canva:</strong> make a 1080 x 1920 design, upload the PNG, drag it on the page and set it to fill. Lock it, design your text inside the green box, then delete the overlay before downloading.</li>
+          <li><strong>Premiere Pro or DaVinci Resolve:</strong> import the PNG into a 1080 x 1920 sequence, put it on the highest video track as a guide layer and turn its visibility off for the final render.</li>
+        </ol>
+        <p>Working on a few platforms at once? Use the <strong>Everywhere</strong> placement. It combines every danger band, so one edit stays safe on Reels, Stories and Shorts.</p>
+      </article>
+
+      <article class="panel spec-panel" data-pop>
+        <span class="panel-tag">Spec sheet</span>
+        <h3>The numbers we use</h3>
+        <table class="spec-table">
+          <thead><tr><th>Placement</th><th>Top</th><th>Bottom</th><th>Left</th><th>Right</th><th>Safe box</th></tr></thead>
+          <tbody>
+            <tr><td>Reels ads</td><td>14%</td><td>35%</td><td>6%</td><td>6%</td><td>950 x 979</td></tr>
+            <tr><td>Stories video</td><td>14%</td><td>20%</td><td>6%</td><td>6%</td><td>950 x 1267</td></tr>
+            <tr><td>YouTube Shorts</td><td>288 px</td><td>672 px</td><td>48 px</td><td>192 px</td><td>840 x 960</td></tr>
+            <tr><td>Everywhere</td><td>288 px</td><td>672 px</td><td>65 px</td><td>192 px</td><td>823 x 960</td></tr>
+          </tbody>
+        </table>
+        <p class="small">Sizes in pixels on a 1080 x 1920 frame. For Stories images with link stickers, Meta advises keeping the bottom 35% clear.</p>
+      </article>
+
+      <article class="panel" data-pop>
+        <span class="panel-tag">Pro tip</span>
+        <h3>Not 9:16? Expect a crop</h3>
+        <p>A 4:5 post or a 16:9 clip does not fill a Reel. The app either crops the sides or adds bars. Drop the file here and switch between "Crop to fill" and "Letterbox" to see both. Shoot at 1080 x 1920 if you can; smaller files look soft once the app compresses them.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section id="faq" class="paper paper-alt" aria-labelledby="faq-title">
+  <div class="wrap">
+    <h2 id="faq-title" class="display display-md ink-shadow">Questions creators ask</h2>
+    <div class="faq-list">
+      <details class="faq" data-pop data-testid="faq-item-1"><summary>What is the Instagram Reels safe zone?</summary><p>It is the part of a 1080 x 1920 Reel that the app does not cover. Meta's Reels ad specs ask you to keep the top 14%, the bottom 35% and 6% on each side free of text and logos. That leaves a safe box of about 950 x 979 pixels in the middle-upper part of the frame.</p></details>
+      <details class="faq" data-pop data-testid="faq-item-2"><summary>What size is a Reel?</summary><p>A Reel is 9:16 vertical. The standard size is 1080 x 1920 pixels. Smaller files still play but can look soft, and other shapes such as 4:5 or 1:1 get cropped or letterboxed.</p></details>
+      <details class="faq" data-pop data-testid="faq-item-3"><summary>Where should I put text on YouTube Shorts?</summary><p>Keep text at least 288 px from the top, 672 px from the bottom, 48 px from the left and 192 px from the right on a 1080 x 1920 Short. That leaves an 840 x 960 px safe box, shifted slightly left because the like, comment and share buttons sit on the right.</p></details>
+      <details class="faq" data-pop data-testid="faq-item-4"><summary>Are organic Reels and Reels ads the same?</summary><p>Not exactly. Meta publishes safe zones for Reels ads, where a call-to-action button adds to the bottom. Organic Reels have no official spec, but the layout is very close, so the ad safe zone is the safest working guide for both.</p></details>
+      <details class="faq" data-pop data-testid="faq-item-5"><summary>Why is my caption hidden?</summary><p>Because the app draws your username, caption, music line and buttons over the bottom third and the right edge of the video. Text placed there gets covered. Mark it with a box in the tool above and move it up until it turns green.</p></details>
+      <details class="faq" data-pop data-testid="faq-item-6"><summary>Does my video upload anywhere?</summary><p>No. The file is opened with a local object URL inside your browser. Nothing is uploaded, stored or tracked, and the tool keeps working offline once the page has loaded.</p></details>
+      <details class="faq" data-pop data-testid="faq-item-7"><summary>Is it free?</summary><p>Yes. Free forever, no sign-up, no watermark on the overlay, and the code is open source under the MIT licence.</p></details>
+    </div>
+
+    <aside class="credits sticker tilt-l" data-pop data-testid="credits-sticker">
+      <strong>Sources</strong>
+      <a href="https://www.facebook.com/business/ads-guide/update/video/instagram-reels" rel="noopener" target="_blank">Meta Ads Guide: Reels specs</a>
+      <a href="https://www.facebook.com/business/ads-guide/update/video/instagram-story" rel="noopener" target="_blank">Meta Ads Guide: Stories specs</a>
+      <a href="https://support.google.com/google-ads/answer/13547298" rel="noopener" target="_blank">Google: vertical video ad guide</a>
+      <span class="small">Apps change their layouts often. Treat these as a guide, not a guarantee.</span>
+    </aside>
+  </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="cta-section sky sky-short" aria-label="Digital Veda">
+  <div class="cta-card sticker" data-pop data-testid="digital-veda-cta-card">
+    <p class="cta-text">Want more customers from Google and Instagram? Digital Veda helps local businesses with local SEO, ads and short videos.</p>
+    <a class="key key-primary-sm" href="https://digitalveda.in/" data-testid="visit-digital-veda-button">Visit Digital Veda</a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2026 <a href="https://digitalveda.in/" data-testid="footer-home-link">Digital Veda</a> · <a href="https://digitalveda.in/tools/" data-testid="footer-tools-link">Free tools for local businesses</a> · Open source (MIT)</p>
+</footer>
+
+<div id="selftest" class="selftest" hidden data-testid="selftest-result"></div>
+<div id="toast" class="toast" role="status" aria-live="polite" data-testid="toast"></div>
+<canvas id="work-canvas" width="108" height="192" hidden></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+<script src="./logic.js"></script>
+<script src="./fx.js"></script>
+<script src="./ui.js"></script>
+</body>
+</html>

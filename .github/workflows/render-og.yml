@@ -1,0 +1,46 @@
+# Renders tools/<slug>/og.png for a static tool that is already in tools/<slug>/ (no build step).
+name: Render share image
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: Folder under tools/
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-tools
+  cancel-in-progress: false
+
+jobs:
+  og:
+    runs-on: ubuntu-latest
+    env:
+      SLUG: ${{ inputs.slug }}
+    steps:
+      - name: Check input
+        run: '[[ "$SLUG" =~ ^[a-z0-9-]+$ ]] || { echo "bad slug"; exit 1; }'
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Render og.png
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq pngquant
+          npm install --no-save --no-audit --no-fund playwright@1.49.1
+          npx playwright install --with-deps chromium
+          node tools/_og/render.mjs "$SLUG"
+          pngquant --force --quality 65-90 --output "tools/$SLUG/og.png" "tools/$SLUG/og.png" || true
+          rm -rf node_modules package.json package-lock.json
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add "tools/$SLUG/og.png"
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Render share image for tools/$SLUG"
+          git pull --rebase
+          git push

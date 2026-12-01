@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>AI Video Shot Prompt Builder for Veo, Flow &amp; Nano Banana (Free) | Digital Veda</title>
+<meta name="description" content="Free shot prompt builder for AI video (Google Flow / Veo) and AI images (Nano Banana / Gemini). Pick cards for subject, shot size, camera move, light and colour, then copy a clean prompt. No sign-up.">
+<link rel="canonical" href="https://digitalveda.in/tools/shot-prompt-builder/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#FF3D81">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Digital Veda">
+<meta property="og:title" content="SHOT BUILDER — AI video and image prompt maker (Free)">
+<meta property="og:description" content="Build clear shot prompts for AI video (Veo, Flow) and AI images (Nano Banana) by picking cards. Camera moves, shot sizes, light and colour — explained in plain English.">
+<meta property="og:url" content="https://digitalveda.in/tools/shot-prompt-builder/">
+<meta property="og:image" content="https://digitalveda.in/tools/shot-prompt-builder/og.png">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SHOT BUILDER — AI video and image prompt maker (Free)">
+<meta name="twitter:description" content="Build clear shot prompts for AI video and image tools by picking cards. Free. No sign-up.">
+<meta name="twitter:image" content="https://digitalveda.in/tools/shot-prompt-builder/og.png">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./styles.css">
+
+<!-- JSON-LD: WebApplication -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SHOT BUILDER — AI Video and Image Prompt Maker",
+  "url": "https://digitalveda.in/tools/shot-prompt-builder/",
+  "description": "Free tool to build clear shot prompts for AI video (Google Flow, Veo) and AI images (Nano Banana, Gemini) by picking cards: subject, shot size, camera move, light and colour.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+  "publisher": { "@type": "Organization", "name": "Digital Veda", "url": "https://digitalveda.in/" }
+}
+</script>
+
+<!-- JSON-LD: FAQ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"How do I write a prompt for Google Veo?","acceptedAnswer":{"@type":"Answer","text":"Describe the subject and the action in one short sentence, pick one camera move, name the light, add the location and a style word. Keep the action simple and the shot length between four and eight seconds."}},
+    {"@type":"Question","name":"What is a push-in shot?","acceptedAnswer":{"@type":"Answer","text":"A push-in is when the camera slowly moves closer to the subject while the subject stays roughly in the same place. It builds focus and feeling. In Veo and Flow prompts you can write it as a slow push-in toward the subject."}},
+    {"@type":"Question","name":"Why does my AI video look messy?","acceptedAnswer":{"@type":"Answer","text":"Usually because the prompt asks for too many things at once: two camera moves, a busy crowd, fast action, fine hand work or splashing water. AI video gets confused. Keep one move, one simple action, clear light and a calm background."}},
+    {"@type":"Question","name":"Can I use this for Nano Banana images?","acceptedAnswer":{"@type":"Answer","text":"Yes. Switch the mode to STILL IMAGE at the top. The tool drops the camera move and sound fields and keeps shot size, light, colour and focus, which Nano Banana and Gemini image prompts use."}},
+    {"@type":"Question","name":"How long should a prompt be?","acceptedAnswer":{"@type":"Answer","text":"One short paragraph is usually best. Subject and action, shot size and camera move, location, light and style, and sound for video. If you write more than five lines you are probably confusing the model."}},
+    {"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Shot Builder is free, has no sign-up and runs entirely in your browser. Nothing is uploaded. Digital Veda publishes it as a free tool for local creators and small brands."}},
+    {"@type":"Question","name":"Do you store my prompts?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser. Favourites are saved to your own device using localStorage. There is no account, no tracking, no server."}}
+  ]
+}
+</script>
+
+<!-- CDNs (pinned). The page still works if these fail. -->
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo-sticker" href="https://digitalveda.in/tools/" data-testid="brand-logo">
+      <span class="logo-dot"></span>DIGITAL VEDA · FREE TOOLS
+    </a>
+    <a class="nav-pill" href="https://digitalveda.in/" data-testid="nav-home">digitalveda.in</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="h-title">
+  <div class="hero-art" aria-hidden="true">
+    <div class="sun"></div>
+    <!-- Palms as inline SVG -->
+    <svg class="palm left" viewBox="0 0 180 240" fill="none">
+      <rect x="82" y="110" width="12" height="130" rx="6" fill="#170B26"/>
+      <path d="M90 120 C 20 90 10 60 30 40 C 50 60 80 70 90 110 Z" fill="#00C9A7" stroke="#170B26" stroke-width="3"/>
+      <path d="M90 120 C 160 90 170 60 150 40 C 130 60 100 70 90 110 Z" fill="#00C9A7" stroke="#170B26" stroke-width="3"/>
+      <path d="M90 115 C 30 70 30 40 60 20 C 70 45 85 70 90 110 Z" fill="#00A585" stroke="#170B26" stroke-width="3"/>
+      <path d="M90 115 C 150 70 150 40 120 20 C 110 45 95 70 90 110 Z" fill="#00A585" stroke="#170B26" stroke-width="3"/>
+    </svg>
+    <svg class="palm right" viewBox="0 0 180 240" fill="none">
+      <rect x="82" y="110" width="12" height="130" rx="6" fill="#170B26"/>
+      <path d="M90 120 C 20 90 10 60 30 40 C 50 60 80 70 90 110 Z" fill="#00C9A7" stroke="#170B26" stroke-width="3"/>
+      <path d="M90 120 C 160 90 170 60 150 40 C 130 60 100 70 90 110 Z" fill="#00C9A7" stroke="#170B26" stroke-width="3"/>
+      <path d="M90 115 C 30 70 30 40 60 20 C 70 45 85 70 90 110 Z" fill="#00A585" stroke="#170B26" stroke-width="3"/>
+      <path d="M90 115 C 150 70 150 40 120 20 C 110 45 95 70 90 110 Z" fill="#00A585" stroke="#170B26" stroke-width="3"/>
+    </svg>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+  </div>
+  <div class="wrap">
+    <span class="sticker flamingo" data-testid="hero-badge">FREE · NO SIGN-UP</span>
+    <h1 id="h-title" data-testid="hero-title">SHOT<br>BUILDER</h1>
+    <p class="tag" data-testid="hero-tag">
+      Build clear shot prompts for AI video (Google Flow, Veo) and AI images (Nano Banana, Gemini) by picking cards — like building a deck in a card game. Pick a shot, a camera move and a light. Copy. Paste. Done.
+    </p>
+    <div class="hero-cta">
+      <a href="#builder" class="btn flamingo" data-testid="hero-cta-build">Start building ↓</a>
+      <a href="#how" class="btn ghost" data-testid="hero-cta-learn">How to write prompts</a>
+      <span class="tiny-hint">No upload. No account. Everything runs in your browser.</span>
+    </div>
+  </div>
+</section>
+
+<!-- SELFTEST (shown only on ?selftest=1) -->
+<div class="wrap">
+  <div id="selftest"></div>
+</div>
+
+<!-- BUILDER -->
+<section class="builder" id="builder" aria-labelledby="builder-title">
+  <div class="wrap">
+    <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:18px;">
+      <h2 id="builder-title" class="reveal" style="margin:0;" data-testid="builder-title">Build your shot</h2>
+      <div class="mode-toggle" role="tablist" aria-label="Mode">
+        <button type="button" data-mode="video" class="active" data-testid="mode-video">Video clip</button>
+        <button type="button" data-mode="image" data-testid="mode-image">Still image</button>
+      </div>
+    </div>
+
+    <!-- Film strip with slots -->
+    <div class="filmstrip" aria-label="Current shot deck" data-testid="filmstrip">
+      <div class="slots">
+        <div class="slot" id="slot-subject"><div class="slot-label">Subject</div><div class="slot-val">empty</div></div>
+        <div class="slot" id="slot-shot"><div class="slot-label">Shot</div><div class="slot-val">empty</div></div>
+        <div class="slot" id="slot-move"><div class="slot-label">Move</div><div class="slot-val">empty</div></div>
+        <div class="slot" id="slot-look1"><div class="slot-label">Look 1</div><div class="slot-val">empty</div></div>
+        <div class="slot" id="slot-look2"><div class="slot-label">Look 2</div><div class="slot-val">empty</div></div>
+      </div>
+    </div>
+
+    <!-- Power meter -->
+    <div class="power" data-testid="power">
+      <div class="power-head"><span class="label">Prompt Power</span><span class="pct" id="power-pct">0%</span></div>
+      <div class="power-bar"><div class="power-fill" id="power-fill"></div></div>
+    </div>
+
+    <div class="builder-grid">
+      <!-- LEFT: inputs + decks -->
+      <div>
+        <div class="panel">
+          <span class="sticker">Scene</span>
+
+          <div class="field">
+            <label for="inp-subject">Subject and action</label>
+            <textarea id="inp-subject" rows="2" data-testid="input-subject" placeholder="a chai seller pours tea into a kulhad"></textarea>
+          </div>
+          <div class="field">
+            <label for="inp-location">Location</label>
+            <input id="inp-location" type="text" data-testid="input-location" placeholder="a busy Mumbai street stall at dawn">
+          </div>
+          <div class="field">
+            <label for="inp-style">Style</label>
+            <input id="inp-style" type="text" data-testid="input-style" placeholder="cinematic, realistic, 35mm film">
+          </div>
+          <div class="field-row">
+            <div class="field" id="sound-row">
+              <label for="inp-sound">Sound (video only)</label>
+              <input id="inp-sound" type="text" data-testid="input-sound" placeholder="street ambience, kettle hiss, no music">
+            </div>
+            <div class="field" id="duration-row">
+              <label for="inp-duration">Duration</label>
+              <select id="inp-duration" data-testid="input-duration">
+                <option value="4">4 seconds</option>
+                <option value="6">6 seconds</option>
+                <option value="8" selected>8 seconds</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Starter recipes</label>
+            <div class="starters" id="starter-row" data-testid="starter-row"></div>
+          </div>
+        </div>
+
+        <!-- SHOT DECK -->
+        <div class="panel" style="margin-top:22px;">
+          <span class="sticker sky">Shot size &amp; angle</span>
+          <div class="deck">
+            <div class="deck-head">
+              <span class="deck-title">Pick 1 shot</span>
+              <span class="deck-rule">one card only</span>
+            </div>
+            <div class="cards" id="deck-shot" data-testid="deck-shot"></div>
+          </div>
+        </div>
+
+        <!-- MOVE DECK (video) -->
+        <div class="panel" style="margin-top:22px;" id="deck-move-wrap">
+          <span class="sticker flamingo">Camera move</span>
+          <div class="deck">
+            <div class="deck-head">
+              <span class="deck-title">Pick 1 move</span>
+              <span class="deck-rule">video only · one card</span>
+            </div>
+            <div class="cards" id="deck-move" data-testid="deck-move"></div>
+          </div>
+        </div>
+
+        <!-- LIGHT / COLOUR / FOCUS -->
+        <div class="panel" style="margin-top:22px;">
+          <span class="sticker lagoon">Light · Colour · Focus</span>
+          <div class="deck-head" style="margin-top:6px;">
+            <span class="deck-title">Pick up to 2 in total</span>
+            <span class="deck-rule">max 2 across these three decks</span>
+          </div>
+          <div class="deck">
+            <div class="deck-head"><span class="deck-title" style="font-size:13px;">Light</span></div>
+            <div class="cards" id="deck-light" data-testid="deck-light"></div>
+          </div>
+          <div class="deck">
+            <div class="deck-head"><span class="deck-title" style="font-size:13px;">Colour</span></div>
+            <div class="cards" id="deck-colour" data-testid="deck-colour"></div>
+          </div>
+          <div class="deck">
+            <div class="deck-head"><span class="deck-title" style="font-size:13px;">Focus &amp; lens</span></div>
+            <div class="cards" id="deck-focus" data-testid="deck-focus"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: output -->
+      <div>
+        <div class="panel mango" style="position:sticky; top:100px;">
+          <span class="sticker flamingo">Your prompt</span>
+          <div class="output">
+            <pre id="prompt-text" data-testid="prompt-text">Pick cards and fill in your scene above to see your prompt build itself here.</pre>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:6px;">
+              <span class="deck-rule" style="color:var(--ink); font-size:11px;">RECIPE</span>
+              <span class="recipe-line" id="recipe-line" data-testid="recipe-line">—</span>
+            </div>
+            <div class="output-btns">
+              <button type="button" class="btn small" id="btn-copy-prompt" data-testid="btn-copy-prompt">Copy prompt</button>
+              <button type="button" class="btn small ghost" id="btn-copy-recipe" data-testid="btn-copy-recipe">Copy recipe</button>
+              <button type="button" class="shuffle-lever" id="btn-shuffle" data-testid="btn-shuffle">
+                SHUFFLE
+                <span class="reel" id="reel-shot">S—</span>
+                <span class="reel" id="reel-move">M—</span>
+                <span class="reel" id="reel-look">L—</span>
+              </button>
+              <button type="button" class="btn small lagoon" id="btn-fav" data-testid="btn-fav">★ Save to favourites</button>
+              <button type="button" class="btn small sky" id="btn-share" data-testid="btn-share">Share link</button>
+            </div>
+            <ul class="warn-list" id="warn-list" data-testid="warn-list"></ul>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:22px;">
+          <span class="sticker lagoon">★ Favourites</span>
+          <ul class="favs" id="favs-list" data-testid="favs-list"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="comic-panels" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <span class="sticker" data-testid="how-badge">THE MANUAL</span>
+    <h2 id="how-title" class="reveal">How to write prompts that don't flop</h2>
+    <p class="reveal" style="max-width:720px; color:var(--ink); font-weight:500;">
+      A good prompt for AI video or AI images is like a shot description a director gives their camera team. One subject, one clear action, one camera move, one lighting choice, and a style word. Keep it specific. Keep it short. Here's the manual, in three panels.
+    </p>
+
+    <div class="panel-grid">
+      <article class="comic reveal">
+        <span class="no">1</span>
+        <h3>One move per shot</h3>
+        <p>AI video models have a short attention span. If you ask for a tracking shot <em>and</em> a push-in <em>and</em> an orbit, you'll get a mess. Pick one move and stick with it. Our builder forces this for a reason: only one camera move card can be active at a time.</p>
+        <p>If you want more coverage, make two short clips with different moves and cut them together in your editor. That's what real film sets do too — each take is one move, one look, one feeling.</p>
+      </article>
+
+      <article class="comic reveal">
+        <span class="no">2</span>
+        <h3>Describe the light</h3>
+        <p>Light is what makes AI images and video actually feel like something. "Warm golden-hour sunlight with long soft shadows" gives the model a mood, a direction and a temperature all at once. "Neon signs at night" instantly sets a city vibe. "Candle or diya light" lands you in a warm, intimate scene.</p>
+        <p>Don't write "good lighting". Write what kind of light, from where, and whether it's soft or hard. If you can't picture it, the model can't either.</p>
+      </article>
+
+      <article class="comic reveal">
+        <span class="no">3</span>
+        <h3>Keep actions simple</h3>
+        <p>AI video is great at pours, walks, smiles, steam rising, dust, fabric moving in wind, eyes blinking, candles flickering. It struggles with sports, fighting, fine hand work, throwing and catching, flips, and crowds. If your prompt has any of those, we flag it as RISKY and suggest a simpler version that will actually look clean.</p>
+        <p>Rule of thumb: if a human would need to practise the action, the AI will probably mangle it.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SHOT SIZES EXPLAINED -->
+<section class="explain" aria-labelledby="sizes-title">
+  <div class="wrap">
+    <span class="sticker flamingo">SHOT SIZES</span>
+    <h2 id="sizes-title" class="reveal">Shot sizes, explained in plain English</h2>
+    <p class="reveal">Shot size decides how much of the subject and world you see. It's the single biggest lever on feeling. Pick one from these ten and commit.</p>
+    <ul>
+      <li><strong>Extreme close-up (S01)</strong> — just the eyes, just the hands, just the drop of water. Great for product details and for intensity.</li>
+      <li><strong>Close-up (S02)</strong> — the face fills the frame. The emotional default. Use it for interviews, chai shops, a smile, a doctor talking to a patient.</li>
+      <li><strong>Medium (S03)</strong> — waist-up. Good for showing the person and what they're doing. Best all-rounder.</li>
+      <li><strong>Full body (S04)</strong> — the whole person. Use it when the pose matters, like someone lifting a shutter or a cook at a tandoor.</li>
+      <li><strong>Wide establishing (S05)</strong> — the place, with the person small in frame. Opening shot of a reel. "Where are we?" answered.</li>
+      <li><strong>Low angle (S06)</strong> — camera looking up. Makes the subject feel heroic, powerful or tall. Good for buildings and vehicles.</li>
+      <li><strong>High angle (S07)</strong> — camera looking down. The subject feels smaller, softer, or vulnerable. Good for food, kids, flat lays.</li>
+      <li><strong>Top-down (S08)</strong> — straight overhead. The iconic food-blogger shot. Also great for maps, tables, workbenches.</li>
+      <li><strong>Over-the-shoulder (S09)</strong> — behind one person, looking at the other. Classic conversation shot.</li>
+      <li><strong>Eye level (S10)</strong> — camera at the subject's eye. The neutral, honest, documentary feel.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CAMERA MOVES EXPLAINED -->
+<section class="explain" style="background:var(--mango);" aria-labelledby="moves-title">
+  <div class="wrap">
+    <span class="sticker lagoon">CAMERA MOVES</span>
+    <h2 id="moves-title" class="reveal">Camera moves, explained</h2>
+    <p>Camera moves change over time — they are what make video feel alive, and what make it different from a still image. For AI video, pick one move per clip. The builder enforces this.</p>
+    <ul>
+      <li><strong>Lock-off (M01)</strong> — camera doesn't move. The world does. Underrated. Clean, confident, no AI jitter.</li>
+      <li><strong>Push-in (M02)</strong> — camera slowly moves closer. Builds focus. Perfect for a big reveal, a key product, a key emotion.</li>
+      <li><strong>Pull-back (M03)</strong> — camera slowly moves away. Reveals context. "They weren't alone."</li>
+      <li><strong>Tracking (M04)</strong> — camera moves alongside the subject. Good for walking shots.</li>
+      <li><strong>Orbit (M05)</strong> — camera goes around the subject. Looks premium when it works, but AI video sometimes warps faces. Marked RISKY.</li>
+      <li><strong>Crane up / crane down (M06 / M07)</strong> — vertical reveals. Great for shop openings and skyline shots.</li>
+      <li><strong>Pan / tilt (M08 / M09 / M10)</strong> — camera stays put but swivels. Use slowly.</li>
+      <li><strong>Handheld (M11)</strong> — subtle shake, documentary feel. Energy. AI handles small shake OK; big shake confuses it.</li>
+      <li><strong>Steadicam backward (M12)</strong> — camera walks backward ahead of the subject. Cinematic but AI can tangle backgrounds. Marked RISKY.</li>
+      <li><strong>Drone sweep (M13)</strong> — aerial. Beautiful, but AI often melts buildings. Marked RISKY; keep the sweep slow.</li>
+      <li><strong>POV (M14)</strong> — first person. Fun and immersive.</li>
+      <li><strong>Focus pull (M15)</strong> — the lens shifts focus from foreground to the subject. Great for product reveals.</li>
+    </ul>
+    <h3>Lighting words that actually work</h3>
+    <p>If you want a specific feeling, use the specific word. "Golden hour", "blue hour", "high key", "low key", "backlight", "neon", "candle". Add a shadow description ("long soft shadows", "deep shadows") and you've handed the model 80% of its look.</p>
+    <div class="pill-row">
+      <span class="pill">Golden hour</span>
+      <span class="pill">Blue hour</span>
+      <span class="pill">Low-key</span>
+      <span class="pill">High-key</span>
+      <span class="pill">Backlight</span>
+      <span class="pill flamingo">Neon night</span>
+      <span class="pill">Diya glow</span>
+      <span class="pill">Sun rays through haze</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHY AI STRUGGLES -->
+<section class="explain" aria-labelledby="risky-title">
+  <div class="wrap">
+    <span class="sticker flamingo">THE RISKY LIST</span>
+    <h2 id="risky-title" class="reveal">Why AI video struggles with hands, crowds and splashes</h2>
+    <p>AI video is trained on short clips. Its weakest spots are everywhere real humans look closest: fingers, faces in a crowd, water, fire, flags, and anything being thrown or caught. If your prompt has these words, the builder flags them as RISKY and offers a simpler rewrite.</p>
+    <ul>
+      <li><strong>Hands doing fine work</strong> — chopping, writing, tying a knot. The model often adds extra fingers or melts them. Pull the shot wider, or have the hand mostly off-frame.</li>
+      <li><strong>Crowds</strong> — faces in the distance go rubbery. Say "a few people in the background" instead.</li>
+      <li><strong>Splashes, sparks, explosions, confetti</strong> — hard to animate. Replace with "water droplets at the edge of the frame" or "soft paper petals falling slowly".</li>
+      <li><strong>Things being thrown or caught</strong> — arcs confuse the model. Have the subject "holding the object toward the camera" instead.</li>
+      <li><strong>Flips, somersaults, vehicles turning sharply</strong> — any strong rotation. Keep motion gentle and in a straight line.</li>
+    </ul>
+    <p>None of this is a hard rule. It's just a cheat-sheet for the first draft so you don't waste credits.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" aria-labelledby="faq-title">
+  <div class="wrap">
+    <span class="sticker flamingo">FAQ</span>
+    <h2 id="faq-title" class="reveal">Seven questions, seven straight answers</h2>
+
+    <details class="faq-item" data-testid="faq-1">
+      <summary>How do I write a prompt for Google Veo?</summary>
+      <div class="faq-body">Describe the subject and the action in one short sentence, pick one camera move, name the light, add the location and a style word. Keep the action simple and the shot length between four and eight seconds. Our builder outputs exactly this structure.</div>
+    </details>
+    <details class="faq-item" data-testid="faq-2">
+      <summary>What is a push-in shot?</summary>
+      <div class="faq-body">A push-in is when the camera slowly moves closer to the subject while the subject roughly stays in the same place. It builds focus and feeling. In Veo or Flow prompts, write it as "a slow push-in toward the subject".</div>
+    </details>
+    <details class="faq-item" data-testid="faq-3">
+      <summary>Why does my AI video look messy?</summary>
+      <div class="faq-body">Usually because the prompt asks for too many things at once: two camera moves, a busy crowd, fast action, fine hand work or splashing water. AI video gets confused. Keep one move, one simple action, clear light and a calm background.</div>
+    </details>
+    <details class="faq-item" data-testid="faq-4">
+      <summary>Can I use this for Nano Banana images?</summary>
+      <div class="faq-body">Yes. Switch the mode toggle at the top of the builder to STILL IMAGE. The tool drops the camera move and sound fields and keeps shot size, light, colour and focus, which Nano Banana (Gemini) image prompts use.</div>
+    </details>
+    <details class="faq-item" data-testid="faq-5">
+      <summary>How long should a prompt be?</summary>
+      <div class="faq-body">One short paragraph is usually best. Subject and action, shot size and camera move, location, light and style, and sound for video. If you write more than five lines, you are probably confusing the model.</div>
+    </details>
+    <details class="faq-item" data-testid="faq-6">
+      <summary>Is it free?</summary>
+      <div class="faq-body">Yes. The Shot Builder is free, has no sign-up and runs entirely in your browser. Nothing is uploaded. Digital Veda publishes it as a free tool for local creators and small brands.</div>
+    </details>
+    <details class="faq-item" data-testid="faq-7">
+      <summary>Do you store my prompts?</summary>
+      <div class="faq-body">No. Everything runs in your browser. Favourites are saved to your own device using localStorage. There is no account, no tracking, no server. If you want to clear your favourites, use your browser's site-settings menu.</div>
+    </details>
+  </div>
+</section>
+
+<!-- PROMO -->
+<div class="wrap">
+  <aside class="promo-sticker" data-testid="promo-card">
+    <h3>Want more customers from Google and Instagram?</h3>
+    <p>Digital Veda helps local businesses with local SEO, ads and short videos. We make free tools so you can see how we think — and build something useful while you're here.</p>
+    <a class="btn flamingo" href="https://digitalveda.in/" data-testid="promo-cta">Visit Digital Veda</a>
+  </aside>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-foot">
+  <div class="wrap foot-row">
+    <div>© 2026 Digital Veda · Free tools for local businesses · Open source (MIT)</div>
+    <div>
+      <a href="https://digitalveda.in/" data-testid="foot-home">digitalveda.in</a> ·
+      <a href="https://digitalveda.in/tools/" data-testid="foot-tools">All free tools</a>
+    </div>
+  </div>
+</footer>
+
+<script src="./logic.js"></script>
+<script src="./ui.js"></script>
+</body>
+</html>
