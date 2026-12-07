@@ -61,11 +61,23 @@ h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}a{color:var(--or-ink)}.ink a
 .brand small{font-weight:400;color:#a29d96;margin-left:6px}
 .top h1{font-size:clamp(32px,5vw,52px);font-weight:600;letter-spacing:-.02em;margin:28px 0 14px;max-width:16ch}
 .lede{max-width:62ch;margin:0;color:#cfcac2;font-size:17px}
+.limits{margin-top:28px;border:1px solid #3a3a3a;border-left:3px solid var(--or);border-radius:12px;padding:18px 20px;max-width:1000px}
+.limits h2{font-size:17px;font-weight:600;color:#fff;margin:0 0 12px}
+.limits ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px 28px}
+.limits li{font-size:15px;color:#cfcac2}.limits b{display:block;color:#fff;font-weight:600;margin-bottom:2px}
 </style>
 <header class="band ink top"><div class="wrap">
   <a class="brand" href="https://digitalveda.in/"><span class="px" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Digital Veda<small>Free tools</small></a>
   <h1>Show every Google review on your website</h1>
   <p class="lede">No API key and no monthly plan. Export your reviews from Google Takeout, drop the file here and paste one snippet into any HTML, CSS or JS site.</p>
+  <section class="limits" aria-labelledby="lim">
+    <h2 id="lim">Before you start: what a Takeout export can and can't do</h2>
+    <ul>
+      <li><b>Owners and managers only</b>Google Takeout exports only the Business Profiles your Google account owns or manages. You can't load another business's reviews.</li>
+      <li><b>Not live</b>The widget shows reviews up to the day you exported. New, edited or removed reviews change only after you export again and paste a fresh snippet.</li>
+      <li><b>Takes a little waiting</b>Google prepares the export and emails a download link, usually within minutes, sometimes longer. You download it as a zip, not a spreadsheet.</li>
+    </ul>
+  </section>
 </div></header>
 
 <style>
