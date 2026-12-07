@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Google Reviews Widget: Show All Your Google Reviews on Any Website | Digital Veda</title>
+<meta name="description" content="Show every Google Business Profile review on your HTML, CSS or JS website, not just 5. No API key, no monthly plan: drop your Google Takeout export, set the look, copy one snippet. Grid, list or auto-play carousel.">
+<link rel="canonical" href="https://digitalveda.in/tools/google-reviews-widget/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0E0E0E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Digital Veda">
+<meta property="og:title" content="Free Google Reviews Widget: show all your Google reviews on any website">
+<meta property="og:description" content="Not just 5. Drop your Google Takeout export and paste one snippet into any HTML, CSS or JS site. No API key.">
+<meta property="og:url" content="https://digitalveda.in/tools/google-reviews-widget/">
+<meta property="og:image" content="https://digitalveda.in/tools/google-reviews-widget/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Google Reviews Widget (all reviews, no API key)">
+<meta name="twitter:description" content="Show every Google review on any HTML, CSS or JS website with one snippet.">
+<meta name="twitter:image" content="https://digitalveda.in/tools/google-reviews-widget/og.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Google Reviews Widget","url":"https://digitalveda.in/tools/google-reviews-widget/","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Turn a Google Takeout reviews.json into a copy-paste widget that shows every Google Business Profile review on any HTML, CSS or JS website.","featureList":["All reviews, not just 5","No API key","Grid, list or auto-play carousel","Choose which reviews and details to show","Owner replies","Plain HTML review text"],"publisher":{"@type":"Organization","name":"Digital Veda","url":"https://digitalveda.in/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why can't I show more than 5 Google reviews with the Places API?","acceptedAnswer":{"@type":"Answer","text":"Google's Places API returns at most five reviews per business. The owner or a manager of the Business Profile can export every review for free with Google Takeout, and this tool turns that export into a widget."}},
+{"@type":"Question","name":"How do I export my Google reviews?","acceptedAnswer":{"@type":"Answer","text":"Open takeout.google.com with the account that owns or manages the Business Profile, click Deselect all, tick only Google Business Profile, choose Export once and .zip, then Create export. Google emails a download link, usually within minutes."}},
+{"@type":"Question","name":"Do new Google reviews appear automatically?","acceptedAnswer":{"@type":"Answer","text":"No. New reviews show after a fresh export. Re-export every month or so and paste the new snippet. A daily automatic sync is possible through the official Business Profile API."}},
+{"@type":"Question","name":"Will the widget give my site star ratings in Google Search?","acceptedAnswer":{"@type":"Answer","text":"No. Google does not show star ratings in search for reviews a business shows about itself, so the widget adds no review markup. The review text is plain HTML that search engines can read."}},
+{"@type":"Question","name":"Is my file uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The file is read in your browser and nothing is uploaded or stored."}}
+]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm, useful agency tool; Digital Veda's own black, paper and burnt orange.
+   IDEA: a workbench: load the file, set it up, see it, copy it.
+   PICTURE: the live widget preview itself, beside its controls.
+   COLOUR and TYPE: ink #0E0E0E bands, paper #F4F2EE, one orange #D9531E; Geist throughout.
+   LAYOUT: short ink header, tool band (controls | preview, then snippet), how-to, notes, footer. */
+:root{color-scheme:light dark;--bg:light-dark(#F4F2EE,#121212);--panel:light-dark(#fff,#1b1b1b);--ink:light-dark(#0E0E0E,#F1EFEA);--mute:light-dark(#5f5b55,#a29d96);--line:light-dark(#e2ded7,#2c2c2c);--or:#D9531E;--or-ink:light-dark(#b8441a,#ef7a4b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.ink{background:#0E0E0E;color:#F4F2EE}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}a{color:var(--or-ink)}.ink a{color:#ef7a4b}.panel a{color:var(--or-ink)}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-bottom:clamp(28px,4vw,48px)}
+.brand{display:flex;align-items:center;gap:10px;color:#F4F2EE;text-decoration:none;font-weight:600;font-size:15px}
+.px{display:inline-grid;grid-template-columns:repeat(2,7px);gap:2px}.px i{width:7px;height:7px;background:var(--or)}.px i:nth-child(2){background:#e34d52}.px i:nth-child(3){background:#dd137b}.px i:nth-child(4){background:#e77817}
+.brand small{font-weight:400;color:#a29d96;margin-left:6px}
+.top h1{font-size:clamp(32px,5vw,52px);font-weight:600;letter-spacing:-.02em;margin:28px 0 14px;max-width:16ch}
+.lede{max-width:62ch;margin:0;color:#cfcac2;font-size:17px}
+</style>
+<header class="band ink top"><div class="wrap">
+  <a class="brand" href="https://digitalveda.in/"><span class="px" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Digital Veda<small>Free tools</small></a>
+  <h1>Show every Google review on your website</h1>
+  <p class="lede">No API key and no monthly plan. Export your reviews from Google Takeout, drop the file here and paste one snippet into any HTML, CSS or JS site.</p>
+</div></header>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,24px)}
+.step{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:600;margin:0 0 14px}
+.step span{display:grid;place-items:center;width:26px;height:26px;background:var(--or);color:#fff;font-size:14px;border-radius:3px;flex:none}
+.panel .step:not(:first-child){margin-top:28px}
+.drop{display:block;position:relative;border:2px dashed var(--line);border-radius:12px;padding:22px 16px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover,.drop.on{border-color:var(--or);background:color-mix(in srgb,var(--or) 6%,transparent)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.drop b{display:block;font-weight:600}.drop span{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.drop:focus-within{outline:2px solid var(--or);outline-offset:2px}
+.status{min-height:1.5em;margin:10px 0 0;font-size:14px;color:var(--mute)}.status.ok{color:light-dark(#1f7a3a,#6fd08c)}.status.err{color:light-dark(#b3261e,#ff8a80)}
+details{margin-top:8px;font-size:15px}summary{cursor:pointer;color:var(--mute);min-height:32px;display:flex;align-items:center}
+textarea,input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;width:100%}
+textarea{padding:10px;resize:vertical}input,select{min-height:44px;padding:0 12px}input[type=color]{padding:4px;width:64px;cursor:pointer}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 12px}
+.fields label{display:grid;gap:6px;font-size:14px;font-weight:500}.fields .wide{grid-column:1/-1}
+.hint{font-size:13px;color:var(--mute);font-weight:400;margin:0}
+.checks{grid-column:1/-1;display:grid;gap:4px}.checks label{display:flex;align-items:center;gap:10px;min-height:36px;font-weight:400;font-size:15px}
+.checks input{width:20px;height:20px;min-height:0;accent-color:var(--or)}
+.btn,.btn2{min-height:44px;padding:0 20px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;border:1px solid transparent}
+.btn{background:var(--or);color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn2{background:transparent;color:var(--ink);border-color:var(--line);margin-top:8px}
+.note{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--or) 12%,transparent);font-size:14px}
+.preview{background:var(--bg);border-radius:12px;padding:clamp(8px,2vw,20px);overflow:hidden}
+.prev .hint{margin-top:10px}
+.snip{margin-top:24px}.snip p{margin:0 0 12px;color:var(--mute);max-width:70ch}
+#out{height:170px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:12px;font-size:14px;color:var(--mute)}
+.sub{grid-column:1/-1;font-size:15px;font-weight:600;margin:12px 0 -2px;padding-top:14px;border-top:1px solid var(--line)}
+.checks{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:2px 12px}
+.row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:14px;color:var(--mute)}
+.btn2.sm{min-height:36px;margin:0;padding:0 14px;font-size:14px}
+.pick{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.fields .pick label{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-bottom:1px solid var(--line);font-weight:400;cursor:pointer}
+.pick label:last-child{border-bottom:0}.pick input{width:20px;height:20px;min-height:0;margin:1px 0 0;accent-color:var(--or)}
+.pick b{font-weight:600}.pick .st{color:#f5a623;margin-left:6px;white-space:nowrap}.pick small{display:block;color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick label.off b,.pick label.off small{opacity:.5;text-decoration:line-through}
+@media(max-width:600px){.fields{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="band"><div class="wrap">
+ <div class="grid">
+  <section class="panel" aria-labelledby="s1">
+   <h2 class="step" id="s1"><span>1</span>Load your reviews</h2>
+   <label class="drop" id="drop">
+     <input type="file" id="file" accept=".json,.zip,application/json,application/zip" multiple>
+     <b>Drop reviews.json or the Takeout .zip</b>
+     <span>or tap to choose. The file is read on your device and never uploaded.</span>
+   </label>
+   <p class="status" id="status" role="status"></p>
+   <p class="hint">Want to see the format first? <a href="./sample-reviews.json" download>Download a sample reviews.json</a> (fictional reviews, for testing).</p>
+   <details><summary>Or paste the JSON</summary>
+     <textarea id="paste" rows="5" aria-label="Paste reviews JSON"></textarea>
+     <button class="btn2" id="pasteBtn" type="button">Load pasted JSON</button>
+   </details>
+
+   <h2 class="step"><span>2</span>Set it up</h2>
+   <div class="fields">
+     <label class="wide">Business name<input id="f-name" placeholder="e.g. Pixel Diagnostics and Imaging" autocomplete="organization"></label>
+     <label class="wide">Heading<input id="f-head" value="What people say on Google"></label>
+     <label class="wide">Review link (optional)<input id="f-url" type="url" placeholder="https://g.page/r/…/review" inputmode="url">
+       <span class="hint">In your Business Profile, open “Ask for reviews” and copy the link. Adds a “Write a review” button.</span></label>
+     <h3 class="sub">Layout and timing</h3>
+     <label>Layout<select id="f-layout"><option value="grid">Grid</option><option value="carousel">Carousel</option><option value="list">List</option></select></label>
+     <label>Ratings shown<select id="f-min"><option value="1">All ratings</option><option value="4">4 stars and up</option><option value="5">5 stars only</option></select></label>
+     <label>Order<select id="f-sort"><option value="new">Newest first</option><option value="top">Highest rated</option><option value="long">Most detailed</option></select></label>
+     <label>Show at first (grid, list)<select id="f-first"><option>6</option><option selected>9</option><option>12</option><option value="0">All</option></select></label>
+     <label>Auto-play (carousel)<select id="f-auto"><option value="1">On</option><option value="0">Off</option></select></label>
+     <label>Seconds per slide<input id="f-secs" type="number" min="2" max="30" step="1" value="5" inputmode="numeric"></label>
+     <label>Widget theme<select id="f-theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+     <label>Button colour<input id="f-accent" type="color" value="#D9531E"></label>
+     <p class="hint wide">Auto-play moves one review at a time and loops. It pauses while a visitor hovers, taps or tabs into the widget, when the widget is off screen, and when they press Pause. Visitors whose device asks for reduced motion get no auto-play.</p>
+     <h3 class="sub">What to show</h3>
+     <div class="checks">
+       <label><input type="checkbox" id="f-heading" checked>Heading</label>
+       <label><input type="checkbox" id="f-summary" checked>Average rating and review count</label>
+       <label><input type="checkbox" id="f-avatar" checked>Reviewer picture or initials</label>
+       <label><input type="checkbox" id="f-photos" checked>Real photos when available</label>
+       <label><input type="checkbox" id="f-rname" checked>Reviewer name</label>
+       <label><input type="checkbox" id="f-rdate" checked>Review date</label>
+       <label><input type="checkbox" id="f-rstars" checked>Stars on each review</label>
+       <label><input type="checkbox" id="f-replies" checked>Owner replies</label>
+       <label><input type="checkbox" id="f-arrows" checked>Arrow buttons (carousel)</label>
+       <label><input type="checkbox" id="f-text" checked>Leave out star-only reviews</label>
+       <label><input type="checkbox" id="f-credit" checked>Small “Widget by Digital Veda” credit</label>
+     </div>
+     <h3 class="sub">Choose reviews</h3>
+     <div class="wide">
+       <div class="row2"><span id="pickCount"></span><span><button class="btn2 sm" id="pickAll" type="button">Tick all</button> <button class="btn2 sm" id="pickNone" type="button">Untick all</button></span></div>
+       <div class="pick" id="pick"></div>
+       <p class="hint">Untick a review to leave it out. The average and count above still use all your Google reviews, so they match Google.</p>
+     </div>
+   </div>
+  </section>
+
+  <section class="panel prev" aria-labelledby="s3">
+   <h2 class="step" id="s3"><span>3</span>Preview</h2>
+   <p class="note" id="sampleNote">Fictional sample reviews, for layout only. Load your own file to replace them.</p>
+   <div class="preview" id="preview"></div>
+   <p class="hint">Where a reviewer photo can't load, their initials show instead.</p>
+  </section>
+ </div>
+
+ <section class="panel snip" aria-labelledby="s4">
+  <h2 class="step" id="s4"><span>4</span>Copy your snippet</h2>
+  <p>Paste it where the reviews should appear, for example above your footer. The reviews, styles and a small script are all inside, so there is nothing else to install. The review text is plain HTML, so search engines can read it.</p>
+  <textarea id="out" readonly aria-label="Widget snippet"></textarea>
+  <div class="row"><button class="btn" id="copy" type="button">Copy snippet</button><span id="size"></span></div>
+ </section>
+</div></main>
+
+<style>
+.how{background:var(--panel);border-block:1px solid var(--line)}
+.how h2{font-size:clamp(26px,3vw,34px);font-weight:600;margin-bottom:18px}
+.how ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;counter-reset:s}
+.how li{counter-increment:s;border-top:2px solid var(--ink);padding-top:12px;font-size:15px}
+.how li::before{content:counter(s);display:block;font-size:28px;font-weight:600;color:var(--or-ink);margin-bottom:4px}
+.how .hint{margin-top:16px;max-width:70ch;font-size:14px}
+</style>
+<section class="band how"><div class="wrap">
+  <h2>Get your reviews.json from Google</h2>
+  <ol>
+    <li>Open <a href="https://takeout.google.com">takeout.google.com</a> with the Google account that owns or manages the Business Profile.</li>
+    <li>Click <b>Deselect all</b>, then tick only <b>Google Business Profile</b>.</li>
+    <li>Choose <b>Export once</b>, file type <b>.zip</b>, then <b>Create export</b>.</li>
+    <li>Download the zip from Google's email, usually within minutes.</li>
+    <li>Drop the whole zip above. Each location's reviews.json is found and merged.</li>
+  </ol>
+  <p class="hint">Only owners and managers can export a profile's reviews. Not the owner? Ask them to run the export and send you the file.</p>
+</div></section>
+
+<style>
+.notes h2{font-size:clamp(26px,3vw,34px);font-weight:600;margin-bottom:22px}
+.nl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px 32px}
+.nl h3{font-size:17px;font-weight:600;margin-bottom:6px;color:#fff}.nl p{margin:0;color:#cfcac2;font-size:15px}
+</style>
+<section class="band ink notes"><div class="wrap">
+  <h2>Good to know</h2>
+  <div class="nl">
+    <div><h3>Why not the Places API?</h3><p>Google's Places API returns at most five reviews per business. Takeout gives the owner every review, free.</p></div>
+    <div><h3>Keeping it current</h3><p>New reviews show after a fresh export. Re-export every month or so and paste the new snippet. Want a daily automatic sync instead? We set that up through the official Business Profile API.</p></div>
+    <div><h3>What it does for SEO</h3><p>Customers' own words become crawlable text on your page. Google doesn't show star ratings in search for reviews a business shows about itself, so the widget adds no review markup and promises no stars.</p></div>
+    <div><h3>Your data</h3><p>The file is read in your browser and nothing is uploaded or stored. The snippet holds only what Google already shows publicly: name, photo, rating, text, date and your reply.</p></div>
+  </div>
+</div></section>
+
+<style>
+.foot{padding-block:28px;font-size:14px;color:#a29d96;border-top:1px solid #2a2a2a}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+</style>
+<footer class="band ink foot"><div class="wrap">
+  <span>© 2026 <a href="https://digitalveda.in/">Digital Veda</a> · <a href="/tools/">All free tools</a> · Need help installing it?</span>
+  <span>WhatsApp <a href="https://wa.me/919014459204">+91 90144 59204</a> · <a href="https://calendly.com/shyamkotnana">Book a call</a></span>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WORD = {ONE:1, TWO:2, THREE:3, FOUR:4, FIVE:5};
+
+/* Fictional sample, for layout only (copy is disabled while it shows). */
+const SAMPLE = [
+  {id:'s1', name:'Asha Menon', rating:5, date:'2026-11-18T10:00:00Z', text:'Quick appointment, very polite staff and the report was ready the same evening. The waiting area was clean and calm.', reply:'Thank you, Asha! We are glad the visit was smooth.'},
+  {id:'s2', name:'Rohan Kulkarni', rating:5, date:'2026-11-02T10:00:00Z', text:'Booked on WhatsApp and was seen within 15 minutes of arriving. The technician explained every step, which helped my father a lot. Prices were clearly listed before the test, no surprises at the counter. Parking is a little tight on weekday mornings, so come a few minutes early if you are driving. Overall one of the better centres I have visited in the area.'},
+  {id:'s3', name:'Farah S', rating:4, date:'2026-10-21T10:00:00Z', text:'Good service and fair prices. Saturday was busy, so expect a short wait.'},
+  {id:'s4', name:'Vikram Patil', rating:5, date:'2026-10-09T10:00:00Z', text:'Home sample collection was on time and the reports came by email. Very convenient.'},
+  {id:'s5', name:'Neha Joshi', rating:5, date:'2026-09-27T10:00:00Z', text:'Friendly front desk and helpful doctors. Would recommend.'},
+  {id:'s6', name:'Google user', rating:5, date:'2026-09-12T10:00:00Z', text:''},
+  {id:'s7', name:'Sameer D', rating:4, date:'2026-08-30T10:00:00Z', text:'Clean place and modern machines. Report delivery took a day longer than promised, but staff kept me updated.', reply:'Thanks for the feedback, Sameer. We are working on faster turnaround.'}
+];
+let reviews = SAMPLE, isSample = true;
+const key = r => r.id || r.name + r.date;
+let hidden = new Set();
+try { hidden = new Set(JSON.parse(localStorage.getItem('dvr-hidden') || '[]')); } catch (e) {}
+function saveHidden(){ try { localStorage.setItem('dvr-hidden', JSON.stringify([...hidden])); } catch (e) {} }
+function pickCount(){ const n = reviews.filter(r => !hidden.has(key(r))).length; $('#pickCount').textContent = `${n} of ${reviews.length} ticked`; }
+function renderPick(){
+  const t = r => Date.parse(r.date) || 0;
+  $('#pick').innerHTML = [...reviews].sort((a, b) => t(b) - t(a)).map(r => {
+    const k = key(r), on = !hidden.has(k);
+    return `<label class="${on ? '' : 'off'}"><input type="checkbox" data-k="${esc(k)}"${on ? ' checked' : ''}><span><b>${esc(r.name)}</b><span class="st" aria-label="${r.rating} stars">${'★'.repeat(r.rating)}</span><small>${esc(fmt(r.date))} · ${esc(r.text ? r.text.slice(0, 90) : 'Stars only, no text')}</small></span></label>`;
+  }).join('');
+  pickCount();
+}
+
+function clean(c){
+  let t = String(c || '');
+  if (t.includes('(Original)')) t = t.split('(Original)').pop();
+  else if (t.includes('(Translated by Google)')) t = t.split('(Translated by Google)')[0];
+  return t.trim();
+}
+function norm(r){
+  const rv = r.reviewer || {};
+  const sr = r.starRating ?? r.rating;
+  const rating = typeof sr === 'number' ? sr : (WORD[String(sr || '').toUpperCase()] || +sr || 0);
+  return {
+    id: r.reviewId || r.name || '',
+    name: (rv.isAnonymous ? '' : rv.displayName) || r.author_name || 'Google user',
+    photo: rv.profilePhotoUrl || '',
+    rating: Math.max(0, Math.min(5, Math.round(rating))),
+    date: r.createTime || r.updateTime || '',
+    text: clean(r.comment ?? r.text),
+    reply: clean(r.reviewReply && r.reviewReply.comment)
+  };
+}
+function collect(o, out){
+  if (Array.isArray(o)) o.forEach(x => { if (x && typeof x === 'object' && ('starRating' in x || 'reviewer' in x)) out.push(x); else collect(x, out); });
+  else if (o && typeof o === 'object') Object.values(o).forEach(v => collect(v, out));
+}
+function setStatus(msg, cls){ const s = $('#status'); s.textContent = msg; s.className = 'status ' + (cls || ''); }
+
+function loadTexts(texts, locs){
+  const raw = [];
+  for (const t of texts){ try { collect(JSON.parse(t), raw); } catch (e) { /* skip unreadable file */ } }
+  const seen = new Set(), list = [];
+  for (const r of raw.map(norm)){
+    const k = r.id || r.name + r.date;
+    if (r.rating < 1 || seen.has(k)) continue;
+    seen.add(k); list.push(r);
+  }
+  if (!list.length){ setStatus('No reviews found. Use reviews.json from the “Google Business Profile” folder, or the whole Takeout zip.', 'err'); return; }
+  reviews = list; isSample = false; renderPick();
+  const withText = list.filter(r => r.text).length;
+  setStatus(`Loaded ${list.length} reviews${locs > 1 ? ` from ${locs} locations` : ''}. ${withText} have written text.`, 'ok');
+  render();
+}
+async function handleFiles(files){
+  const texts = []; let locs = 0;
+  setStatus('Reading…');
+  try {
+    for (const f of files){
+      if (/\.zip$/i.test(f.name) || /zip/.test(f.type)){
+        if (!window.JSZip){ setStatus('The zip reader did not load. Unzip the file and drop reviews.json instead.', 'err'); return; }
+        const zip = await JSZip.loadAsync(f);
+        const hits = Object.values(zip.files).filter(e => !e.dir && /reviews?[^\/]*\.json$/i.test(e.name));
+        locs += hits.length;
+        for (const e of hits) texts.push(await e.async('string'));
+      } else { texts.push(await f.text()); locs++; }
+    }
+  } catch (e) { setStatus('Could not read that file. Try the reviews.json on its own.', 'err'); return; }
+  loadTexts(texts, locs);
+}
+
+const IDS = ['name','head','url','layout','min','sort','first','auto','secs','theme','accent','text','replies','photos','credit','heading','summary','avatar','rname','rdate','rstars','arrows'];
+function settings(){
+  const s = {};
+  for (const k of IDS){ const el = $('#f-' + k); s[k] = el.type === 'checkbox' ? el.checked : el.value.trim(); }
+  return s;
+}
+function hash(str){ let h = 5381; for (const ch of str) h = (h * 33 ^ ch.codePointAt(0)) >>> 0; return h.toString(36); }
+function fmt(iso){ const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'}); }
+function initials(n){ const p = n.trim().split(/\s+/); return ((p[0] || '?')[0] + (p.length > 1 ? p[p.length-1][0] : '')).toUpperCase(); }
+function stars(v){ const w = Math.round(v / 5 * 1000) / 10; return `<span class="dvr-st" role="img" aria-label="${v} out of 5 stars">★★★★★<span style="width:${w}%">★★★★★</span></span>`; }
+function safeUrl(u){ return /^https:\/\/\S+$/i.test(u) ? u : ''; }
+
+const CSS = `.dvr{--dvr-bg:#fff;--dvr-card:#fff;--dvr-ink:#1a1a1a;--dvr-mute:#666;--dvr-line:#e6e3de;--dvr-star:#f5a623;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--dvr-ink);background:var(--dvr-bg);padding:24px;border-radius:16px;max-width:1200px;margin:0 auto;box-sizing:border-box;text-align:left}
+.dvr *{box-sizing:border-box;min-width:0}.dvr--dark{--dvr-bg:#111;--dvr-card:#1b1b1b;--dvr-ink:#f2f2f2;--dvr-mute:#a3a3a3;--dvr-line:#2e2e2e}
+.dvr-sum{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.dvr-title{margin:0 0 6px;font-size:22px;line-height:1.25;color:var(--dvr-ink)}
+.dvr-score{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--dvr-mute);font-size:14px}.dvr-score b{font-size:28px;line-height:1;color:var(--dvr-ink)}
+.dvr-st{position:relative;display:inline-block;font-size:17px;letter-spacing:1px;line-height:1;color:var(--dvr-line);white-space:nowrap}.dvr-st span{position:absolute;top:0;left:0;bottom:0;overflow:hidden;color:var(--dvr-star)}
+.dvr-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--dvr-accent);color:#fff;text-decoration:none;font-weight:600}
+.dvr-track{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.dvr--list .dvr-track{grid-template-columns:minmax(0,1fr);max-width:760px}
+.dvr--carousel .dvr-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.dvr--carousel .dvr-card{flex:0 0 min(320px,85%);scroll-snap-align:start}
+.dvr-card{background:var(--dvr-card);border:1px solid var(--dvr-line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;margin:0}
+.dvr-who{display:flex;gap:12px;align-items:center}
+.dvr-av{position:relative;flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:15px;overflow:hidden}
+.dvr-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dvr-name{display:block;font-weight:600;line-height:1.3}.dvr-who time{font-size:13px;color:var(--dvr-mute)}
+.dvr-text{margin:0;white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.dvr-text.dvr-open{display:block}
+.dvr-read{align-self:flex-start;background:none;border:0;padding:4px 0;color:var(--dvr-accent);font:inherit;font-weight:600;cursor:pointer}.dvr-read[hidden]{display:none}
+.dvr-reply{border-left:3px solid var(--dvr-line);padding-left:12px;font-size:14px;color:var(--dvr-mute)}.dvr-reply b{display:block;color:var(--dvr-ink);font-size:13px}.dvr-reply p{margin:2px 0 0;white-space:pre-line}
+.dvr-hide{display:none!important}
+.dvr-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:20px}
+.dvr-more,.dvr-nav button{min-height:44px;min-width:44px;padding:0 18px;border-radius:999px;border:1px solid var(--dvr-line);background:var(--dvr-card);color:var(--dvr-ink);font:inherit;font-weight:600;cursor:pointer}
+.dvr-nav{display:flex;gap:8px}.dvr-credit{margin:0;font-size:12px;color:var(--dvr-mute)}.dvr-credit a{color:inherit}
+.dvr a:focus-visible,.dvr button:focus-visible{outline:2px solid var(--dvr-accent);outline-offset:2px}
+@media(max-width:600px){.dvr{padding:16px}}`;
+
+const JS = id => `(function(){var r=document.getElementById("${id}");if(!r)return;
+function fit(){r.querySelectorAll(".dvr-card:not(.dvr-hide) .dvr-text:not(.dvr-open)").forEach(function(t){var b=t.nextElementSibling;if(b&&b.classList.contains("dvr-read"))b.hidden=t.scrollHeight<=t.clientHeight+2})}
+r.querySelectorAll(".dvr-av img").forEach(function(i){function x(){i.remove()}if(i.complete&&!i.naturalWidth)x();else i.addEventListener("error",x)});
+r.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||!r.contains(b))return;
+if(b.classList.contains("dvr-read")){var o=b.previousElementSibling.classList.toggle("dvr-open");b.textContent=o?"Show less":"Read more"}
+else if(b.classList.contains("dvr-more")){var h=r.querySelectorAll(".dvr-card.dvr-hide"),n=+b.getAttribute("data-step")||9;for(var k=0;k<h.length&&k<n;k++)h[k].classList.remove("dvr-hide");if(h.length<=n)b.remove();fit()}
+else if(b.hasAttribute("data-dir")){var t=r.querySelector(".dvr-track");t.scrollBy({left:(+b.getAttribute("data-dir"))*t.clientWidth*.9,behavior:"smooth"})}});
+fit();window.addEventListener("load",fit);window.addEventListener("resize",fit);
+var a=+r.getAttribute("data-auto"),pb=r.querySelector(".dvr-play");if(!a)return;
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){if(pb)pb.remove();return}
+var tr=r.querySelector(".dvr-track"),hold=false,stop=false,seen=true,tm;
+function nx(){var max=tr.scrollWidth-tr.clientWidth;if(tr.scrollLeft>=max-4){tr.scrollTo({left:0,behavior:"smooth"});return}var c=tr.querySelector(".dvr-card"),g=parseFloat(getComputedStyle(tr).columnGap)||16;tr.scrollBy({left:c?c.getBoundingClientRect().width+g:tr.clientWidth*.9,behavior:"smooth"})}
+var iv=setInterval(function(){if(!r.isConnected){clearInterval(iv);return}if(!hold&&!stop&&seen&&!document.hidden)nx()},a*1000);
+if("IntersectionObserver"in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting}).observe(r);
+r.addEventListener("mouseenter",function(){hold=true});r.addEventListener("mouseleave",function(){hold=false});
+r.addEventListener("focusin",function(){hold=true});r.addEventListener("focusout",function(){hold=false});
+tr.addEventListener("touchstart",function(){hold=true;clearTimeout(tm)},{passive:true});tr.addEventListener("touchend",function(){tm=setTimeout(function(){hold=false},a*1500)},{passive:true});
+if(pb)pb.addEventListener("click",function(){stop=!stop;pb.textContent=stop?"Play":"Pause";pb.setAttribute("aria-pressed",stop?"true":"false")})})();`;
+
+function build(s){
+  const rated = reviews.filter(r => r.rating > 0);
+  const avg = rated.reduce((a, r) => a + r.rating, 0) / (rated.length || 1);
+  let list = reviews.filter(r => !hidden.has(key(r)) && r.rating >= +s.min && (!s.text || r.text));
+  const t = r => Date.parse(r.date) || 0;
+  list.sort(s.sort === 'top' ? (a, b) => b.rating - a.rating || t(b) - t(a)
+          : s.sort === 'long' ? (a, b) => b.text.length - a.text.length
+          : (a, b) => t(b) - t(a));
+  const name = s.name || (isSample ? 'Your business' : 'our business');
+  const id = 'dvr-' + hash(name + reviews.length);
+  const first = +s.first, carousel = s.layout === 'carousel';
+  const url = safeUrl(s.url);
+  const auto = carousel && s.auto === '1' ? Math.min(30, Math.max(2, Math.round(+s.secs) || 5)) : 0;
+  const cards = list.map((r, i) => {
+    const hue = parseInt(hash(r.name), 36) % 360;
+    const img = s.photos && r.photo && /^https:\/\//.test(r.photo) ? `<img src="${esc(r.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '';
+    const hide = !carousel && first && i >= first ? ' dvr-hide' : '';
+    return `<article class="dvr-card${hide}">
+${s.avatar || s.rname || s.rdate ? `<div class="dvr-who">${s.avatar ? `<span class="dvr-av" style="background:hsl(${hue} 42% 42%)" aria-hidden="true">${esc(initials(r.name))}${img}</span>` : ''}<div>${s.rname ? `<span class="dvr-name">${esc(r.name)}</span>` : ''}${s.rdate ? `<time datetime="${esc(r.date.slice(0, 10))}">${esc(fmt(r.date))}</time>` : ''}</div></div>` : ''}
+${s.rstars ? stars(r.rating) : ''}${r.text ? `
+<p class="dvr-text">${esc(r.text)}</p><button class="dvr-read" type="button" hidden>Read more</button>` : ''}${s.replies && r.reply ? `
+<div class="dvr-reply"><b>Response from the owner</b><p>${esc(r.reply)}</p></div>` : ''}
+</article>`;
+  }).join('\n');
+  const more = !carousel && first && list.length > first ? `<button class="dvr-more" type="button" data-step="${first}">Show more reviews</button>` : '';
+  const navIn = carousel && list.length > 1 ? (s.arrows ? '<button type="button" data-dir="-1" aria-label="Previous reviews">←</button><button type="button" data-dir="1" aria-label="Next reviews">→</button>' : '') + (auto ? '<button type="button" class="dvr-play" aria-pressed="false">Pause</button>' : '') : '';
+  const nav = navIn ? `<div class="dvr-nav">${navIn}</div>` : '';
+  const credit = s.credit ? `<p class="dvr-credit">Reviews from Google · Widget by <a href="https://digitalveda.in/tools/google-reviews-widget/">Digital Veda</a></p>` : `<p class="dvr-credit">Reviews from Google</p>`;
+  const today = new Date().toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'});
+  return `<!-- Google reviews widget for ${esc(name)} · generated ${today} with the free Digital Veda tool (digitalveda.in/tools/google-reviews-widget/). To update: export again from Google Takeout and replace this block. -->
+<section class="dvr dvr--${s.theme === 'dark' ? 'dark' : 'light'} dvr--${esc(s.layout)}" id="${id}"${auto ? ` data-auto="${auto}"` : ''} style="--dvr-accent:${/^#[0-9a-f]{6}$/i.test(s.accent) ? s.accent : '#D9531E'}" aria-label="Google reviews for ${esc(name)}">
+<style>${CSS}</style>
+${s.heading || s.summary || url ? `<header class="dvr-sum"><div>${s.heading ? `<h2 class="dvr-title">${esc(s.head || 'Google reviews')}</h2>` : ''}
+${s.summary ? `<div class="dvr-score"><b>${avg.toFixed(1)}</b>${stars(Math.round(avg * 10) / 10)}<span>Average of ${rated.length} Google review${rated.length === 1 ? '' : 's'}</span></div>` : ''}</div>
+${url ? `<a class="dvr-btn" href="${esc(url)}" target="_blank" rel="noopener">Write a review</a>` : ''}</header>` : ''}
+<div class="dvr-track">
+${cards}
+</div>
+<div class="dvr-foot">${more}${nav}${credit}</div>
+<script>${JS(id)}<\/script>
+</section>`;
+}
+
+function render(){
+  const s = settings();
+  try { localStorage.setItem('dvr-settings', JSON.stringify(s)); } catch (e) {}
+  const html = build(s);
+  const pv = $('#preview');
+  pv.innerHTML = html;
+  pv.querySelectorAll('script').forEach(old => { const n = document.createElement('script'); n.textContent = old.textContent; old.replaceWith(n); });
+  $('#sampleNote').hidden = !isSample;
+  const out = $('#out'), copy = $('#copy');
+  if (isSample){
+    out.value = ''; out.placeholder = 'Load your reviews in step 1 to get your snippet.';
+    copy.disabled = true; $('#size').textContent = '';
+  } else {
+    out.value = html; copy.disabled = false;
+    $('#size').textContent = `About ${Math.max(1, Math.round(new Blob([html]).size / 1024))} KB`;
+  }
+}
+
+try {
+  const saved = JSON.parse(localStorage.getItem('dvr-settings') || 'null');
+  if (saved) for (const k of IDS){ const el = $('#f-' + k); if (el && k in saved){ if (el.type === 'checkbox') el.checked = !!saved[k]; else { const d = el.value; el.value = saved[k]; if (el.tagName === 'SELECT' && el.selectedIndex < 0) el.value = d; } } }
+} catch (e) {}
+
+for (const k of IDS) $('#f-' + k).addEventListener(['name','head','url','secs'].includes(k) ? 'input' : 'change', render);
+$('#f-accent').addEventListener('input', render);
+$('#file').addEventListener('change', e => { if (e.target.files.length) handleFiles([...e.target.files]); e.target.value = ''; });
+const drop = $('#drop');
+['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('on'); }));
+['dragleave','drop'].forEach(ev => drop.addEventListener(ev, () => drop.classList.remove('on')));
+drop.addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer.files.length) handleFiles([...e.dataTransfer.files]); });
+$('#pasteBtn').addEventListener('click', () => loadTexts([$('#paste').value], 1));
+$('#copy').addEventListener('click', () => {
+  const out = $('#out'), size = $('#size'), was = size.textContent;
+  const done = msg => { size.textContent = msg; setTimeout(() => { size.textContent = was; }, 2500); };
+  navigator.clipboard.writeText(out.value).then(() => done('Copied. Paste it into your page.'))
+    .catch(() => { out.focus(); out.select(); done('Selected. Press Ctrl+C (or Cmd+C) to copy.'); });
+});
+$('#pick').addEventListener('change', e => {
+  const k = e.target.dataset.k; if (k == null) return;
+  if (e.target.checked) hidden.delete(k); else hidden.add(k);
+  e.target.closest('label').classList.toggle('off', !e.target.checked);
+  saveHidden(); pickCount(); render();
+});
+$('#pickAll').addEventListener('click', () => { reviews.forEach(r => hidden.delete(key(r))); saveHidden(); renderPick(); render(); });
+$('#pickNone').addEventListener('click', () => { reviews.forEach(r => hidden.add(key(r))); saveHidden(); renderPick(); render(); });
+renderPick();
+render();
+}
+</script>
+</body>
+</html>

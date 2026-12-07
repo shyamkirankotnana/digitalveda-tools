@@ -1,0 +1,163 @@
+{
+  "_note": "FICTIONAL TEST DATA for the Digitalveda Google Reviews Widget. Same structure as a Google Takeout reviews.json. These are not real reviews; do not publish them.",
+  "reviews": [
+    {
+      "name": "accounts/000000000000000000000/locations/0000000000000000000/reviews/SAMPLE001",
+      "reviewId": "SAMPLE001",
+      "reviewer": {
+        "profilePhotoUrl": "",
+        "displayName": "Asha Menon"
+      },
+      "starRating": "FIVE",
+      "createTime": "2026-11-18T09:30:00.000Z",
+      "updateTime": "2026-11-18T09:30:00.000Z",
+      "comment": "Quick appointment, very polite staff and the report was ready the same evening. The waiting area was clean and calm.",
+      "reviewReply": {
+        "comment": "Thank you, Asha! We are glad the visit was smooth.",
+        "updateTime": "2026-11-18T15:00:00.000Z"
+      }
+    },
+    {
+      "name": "accounts/000000000000000000000/locations/0000000000000000000/reviews/SAMPLE002",
+      "reviewId": "SAMPLE002",
+      "reviewer": {
+        "profilePhotoUrl": "",
+        "displayName": "Rohan Kulkarni"
+      },
+      "starRating": "FIVE",
+      "createTime": "2026-11-02T09:30:00.000Z",
+      "updateTime": "2026-11-02T09:30:00.000Z",
+      "comment": "Booked on WhatsApp and was seen within 15 minutes of arriving. The technician explained every step, which helped my father a lot. Prices were clearly listed before the test, no surprises at the counter. Parking is a little tight on weekday mornings, so come a few minutes early if you are driving. Overall one of the better centres I have visited in the area."
+    },
+    {
+      "name": "accounts/000000000000000000000/locations/0000000000000000000/reviews/SAMPLE003",
+      "reviewId": "SAMPLE003",
+      "reviewer": {
+        "profilePhotoUrl": "",
+        "displayName": "Farah S"
+      },
+      "starRating": "FOUR",
+      "createTime": "2026-10-21T09:30:00.000Z",
+      "updateTime": "2026-10-21T09:30:00.000Z",
+      "comment": "Good service and fair prices. Saturday was busy, so expect a short wait."
+    },
+    {
+      "name": "accounts/000000000000000000000/locations/0000000000000000000/reviews/SAMPLE004",
+      "reviewId": "SAMPLE004",
+      "reviewer": {
+        "profilePhotoUrl": "",
+        "displayName": "Vikram Patil"
+      },
+      "starRating": "FIVE",
+      "createTime": "2026-10-09T09:30:00.000Z",
+      "updateTime": "2026-10-09T09:30:00.000Z",
+      "comment": "Home sample collection was on time and the reports came by email. Very convenient.",
+      "reviewReply": {
+        "comment": "Thanks, Vikram. Happy to help anytime.",
+        "updateTime": "2026-10-09T15:00:00.000Z"
+      }
+    },
+    {
+      "name": "accounts/000000000000000000000/locations/0000000000000000000/reviews/SAMPLE005",
+      "reviewId": "SAMPLE005",
+      "reviewer": {
+        "profilePhotoUrl": "",
+        "displayName": "Neha Joshi"
+      },
+      "starRating": "FIVE",
+      "createTime": "2026-09-27T09:30:00.000Z",
+      "updateTime": "2026-09-27T09:30:00.000Z",
+      "comment": "Friendly front desk and helpful doctors. Would recommend."
+    },
+    {
+      "name": "accounts/000000000000000000000/locations/0000000000000000000/reviews/SAMPLE006",
+      "reviewId": "SAMPLE006",
+      "reviewer": {
+        "profilePhotoUrl": "",
+        "displayName": "Sunita Rao"
+      },
+      "starRating": "FIVE",
+      "createTime": "2026-09-12T09:30:00.000Z",
+      "updateTime": "2026-09-12T09:30:00.000Z"
+    },
+    {
+      "name": "accounts/000000000000000000000/locations/0000000000000000000/reviews/SAMPLE007",
+      "reviewId": "SAMPLE007",
+      "reviewer": {
+        "profilePhotoUrl": "",
+        "displayName": "Sameer D"
+      },
+      "starRating": "FOUR",
+      "createTime": "2026-08-30T09:30:00.000Z",
+      "updateTime": "2026-08-30T09:30:00.000Z",
+      "comment": "Clean place and modern machines. Report delivery took a day longer than promised, but staff kept me updated.",
+      "reviewReply": {
+        "comment": "Thanks for the feedback, Sameer. We are working on faster turnaround.",
+        "updateTime": "2026-08-30T15:00:00.000Z"
+      }
+    },
+    {
+      "name": "accounts/000000000000000000000/locations/0000000000000000000/reviews/SAMPLE008",
+      "reviewId": "SAMPLE008",
+      "reviewer": {
+        "profilePhotoUrl": "",
+        "displayName": "Prakash Iyer"
+      },
+      "starRating": "FIVE",
+      "createTime": "2026-08-14T09:30:00.000Z",
+      "updateTime": "2026-08-14T09:30:00.000Z",
+      "comment": "(Translated by Google) Very good service, staff is very helpful.\n\n(Original)\nबहुत अच्छी सेवा, स्टाफ बहुत मददगार है।"
+    },
+    {
+      "name": "accounts/000000000000000000000/locations/0000000000000000000/reviews/SAMPLE009",
+      "reviewId": "SAMPLE009",
+      "reviewer": {
+        "profilePhotoUrl": "",
+        "displayName": "Meera Shah"
+      },
+      "starRating": "THREE",
+      "createTime": "2026-07-29T09:30:00.000Z",
+      "updateTime": "2026-07-29T09:30:00.000Z",
+      "comment": "Test itself was fine but I waited about 40 minutes past my slot. Please manage the queue better.",
+      "reviewReply": {
+        "comment": "Sorry about the wait, Meera. We have added a second counter for mornings.",
+        "updateTime": "2026-07-29T15:00:00.000Z"
+      }
+    },
+    {
+      "name": "accounts/000000000000000000000/locations/0000000000000000000/reviews/SAMPLE010",
+      "reviewId": "SAMPLE010",
+      "reviewer": {
+        "profilePhotoUrl": "",
+        "displayName": "Arjun Nair"
+      },
+      "starRating": "FIVE",
+      "createTime": "2026-07-10T09:30:00.000Z",
+      "updateTime": "2026-07-10T09:30:00.000Z",
+      "comment": "Got my MRI done here. The team made me comfortable and the radiologist explained the findings patiently."
+    },
+    {
+      "name": "accounts/000000000000000000000/locations/0000000000000000000/reviews/SAMPLE011",
+      "reviewId": "SAMPLE011",
+      "reviewer": {
+        "profilePhotoUrl": "",
+        "displayName": "Kavita M"
+      },
+      "starRating": "FIVE",
+      "createTime": "2026-06-22T09:30:00.000Z",
+      "updateTime": "2026-06-22T09:30:00.000Z"
+    },
+    {
+      "name": "accounts/000000000000000000000/locations/0000000000000000000/reviews/SAMPLE012",
+      "reviewId": "SAMPLE012",
+      "reviewer": {
+        "profilePhotoUrl": "",
+        "displayName": "Imran Shaikh"
+      },
+      "starRating": "FIVE",
+      "createTime": "2026-06-05T09:30:00.000Z",
+      "updateTime": "2026-06-05T09:30:00.000Z",
+      "comment": "Affordable full body checkup package. Everything was done in one visit and the follow-up call was a nice touch."
+    }
+  ]
+}

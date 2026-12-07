@@ -6,6 +6,7 @@ Built files for the free tools at https://digitalveda.in/tools/, one folder per 
 | Tool | Folder | Source |
 | --- | --- | --- |
 | Review Booster: Google review link + QR poster maker | `tools/google-review-qr/` | [dv-google-review-qr](https://github.com/shyamkirankotnana/dv-google-review-qr) |
+| Google Reviews Widget: all Google reviews on any website | `tools/google-reviews-widget/` | static, in this folder |
 | Ads budget planner (INR) | `tools/ads-budget-planner/` | [dv-ads-budget-planner](https://github.com/shyamkirankotnana/dv-ads-budget-planner) |
 | Shot Builder: AI video and image prompt maker | `tools/shot-prompt-builder/` | static, in this folder |
 | Safe Zone Check: Reels and Shorts | `tools/reels-safe-zone/` | static, in this folder |
